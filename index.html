@@ -224,6 +224,8 @@ section > div > .mb-12 > h2::after{content:'';position:absolute;left:0;bottom:0;
 /* page loader */
 #loader{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 40%,#26236B,#0C0B24 70%);transition:opacity .6s ease,visibility .6s}
 #loader.done{opacity:0;visibility:hidden}
+/* smoothness: animations in parts of the page that are off screen wait until they come back into view */
+.offscreen,.offscreen::before,.offscreen::after,.offscreen *,.offscreen *::before,.offscreen *::after{animation-play-state:paused!important}
 #loader .ring{width:74px;height:74px;border-radius:50%;background:conic-gradient(from 0deg,var(--t1),#6366F1,var(--t2),transparent 75%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));animation:spin 1s linear infinite}
 #loader .logo{font-family:'PT Sans',sans-serif;font-weight:700;font-size:1.6rem;letter-spacing:.04em;color:#fff;animation:pulseTxt 1.2s ease-in-out infinite}
 #loader .logo span{color:#5EEAD4}
@@ -1003,6 +1005,7 @@ function closeImageModal() {
  // loader: hide once the page has loaded (never longer than 2.5s)
  const loader = document.getElementById('loader');
  const hide = () => loader && loader.classList.add('done');
+ if (loader) loader.addEventListener('transitionend', e => { if (e.target === loader && e.propertyName === 'opacity' && loader.classList.contains('done')) loader.style.display = 'none'; });
  window.addEventListener('load', () => setTimeout(hide, 450));
  setTimeout(hide, 2500);
 
@@ -1313,6 +1316,11 @@ function closeImageModal() {
  staggerIn(document.querySelector('#about .grid.sm\\:grid-cols-2'), 90);
  staggerIn(document.querySelector('.info-plain'), 150);
 })();
+
+// smoothness: pause looping animations of sections that are off screen (they look the same when they come back)
+(() => { if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('offscreen', !e.isIntersecting)), { rootMargin: '200px 0px' });
+  document.querySelectorAll('section[id], footer, .marquee').forEach(el => io.observe(el)); })();
 </script>
 </body>
 </html>
