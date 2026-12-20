@@ -314,6 +314,65 @@ header nav > a:hover .text-accent{transform:translateY(-2px) rotate(-3deg)}
   .h-2 > .bg-accent{transform:none}
   #net,#glow,.float-ico,.spark{display:none}
 }
+/* ===== Motion pack 2 ===== */
+/* icon layer fills the hero so it can drift as one piece */
+#home > div.hidden.md\:block{position:absolute;inset:0;pointer-events:none;transition:transform .4s ease-out}
+.hero-card{transition:transform .4s ease-out}
+/* typewriter line in the hero */
+.type-line{font-size:.95rem;font-weight:500;color:#4F46E5;display:flex;align-items:center;gap:8px;min-height:1.6em}
+.dark .type-line{color:#A5B4FC}
+.type-line .tl-pre{color:var(--t3);font-weight:700}
+.dark .type-line .tl-pre{color:#5EEAD4}
+.type-line .caret{display:inline-block;width:2px;height:1.1em;background:linear-gradient(var(--t1),var(--t2));animation:blink .9s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+/* section titles: words rise in one by one (colour unchanged) */
+h2.split .w{display:inline-block;opacity:0;transform:translateY(.6em) rotate(3deg);transition:opacity .6s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+h2.split.in .w{opacity:1;transform:none}
+/* scroll-down mouse in the hero */
+.scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#71717a;transition:opacity .4s}
+.scroll-cue .mouse{width:22px;height:34px;border:2px solid rgba(99,102,241,.55);border-radius:12px;position:relative}
+.scroll-cue .mouse::after{content:'';position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:linear-gradient(var(--t1),var(--t2));animation:wheel 1.6s ease-in-out infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+/* development plan: timeline edge draws down as each month appears */
+#plan article.reveal::before{transform:scaleY(0);transform-origin:top;transition:transform .9s cubic-bezier(.22,1,.36,1) .25s}
+#plan article.reveal.in::before{transform:scaleY(1)}
+/* skills table rows slide in */
+table tbody tr.row-hide{opacity:0;transform:translateX(-24px)}
+table tbody tr{transition:opacity .5s ease,transform .6s cubic-bezier(.22,1,.36,1),background .2s}
+/* evidence screenshots: light sweep on hover */
+.ev-card .shot::after{content:'';position:absolute;top:0;left:-75%;width:50%;height:100%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg)}
+.ev-card .shot:hover::after{animation:shotSweep .9s ease}
+@keyframes shotSweep{to{left:130%}}
+/* reflection card: rotating gradient border */
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+#reflection .grad-border{background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--ang),var(--t1),#6366F1,var(--t2),var(--t1)) border-box;animation:spinBorder 6s linear infinite}
+.dark #reflection .grad-border{background:linear-gradient(#17153A,#17153A) padding-box,conic-gradient(from var(--ang),var(--t1),#6366F1,var(--t2),var(--t1)) border-box}
+@keyframes spinBorder{to{--ang:360deg}}
+/* reflection: bubbles rising behind the content */
+#reflection{position:relative;overflow:hidden}
+#reflection > div{position:relative;z-index:1}
+.bubble{position:absolute;bottom:-40px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.7),rgba(20,212,192,.25) 45%,rgba(139,92,246,.18));animation:rise linear infinite}
+.dark .bubble{background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.25),rgba(20,212,192,.18) 45%,rgba(139,92,246,.14))}
+@keyframes rise{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:.9}50%{transform:translateY(-50vh) translateX(18px)}100%{transform:translateY(-110vh) translateX(-12px);opacity:0}}
+/* soft moving wash on the tinted sections */
+html:not(.dark) :is(#career,#plan,#reflection){background-size:100% 220%!important;animation:washMove 14s ease-in-out infinite alternate}
+@keyframes washMove{from{background-position:0 0}to{background-position:0 100%}}
+/* click burst */
+.burst{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:9998;animation:burst .7s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes burst{to{transform:translate(var(--bx),var(--by)) scale(.2);opacity:0}}
+/* nav links bounce in on load */
+header nav ul li{animation:navIn .6s cubic-bezier(.22,1,.36,1) both}
+header nav ul li:nth-child(2){animation-delay:.05s}header nav ul li:nth-child(3){animation-delay:.1s}header nav ul li:nth-child(4){animation-delay:.15s}
+header nav ul li:nth-child(5){animation-delay:.2s}header nav ul li:nth-child(6){animation-delay:.25s}header nav ul li:nth-child(7){animation-delay:.3s}
+@keyframes navIn{from{opacity:0;transform:translateY(-14px)}}
+/* stats: small glowing dot under each number */
+#home .grid-cols-3 > div{position:relative}
+#home .grid-cols-3 > div::before{content:'';position:absolute;left:0;top:-33px;width:7px;height:7px;border-radius:50%;background:var(--t1);box-shadow:0 0 0 0 rgba(20,212,192,.6);animation:ping 2.4s ease-out infinite}
+#home .grid-cols-3 > div:nth-child(2)::before{animation-delay:.8s;background:#6366F1}
+#home .grid-cols-3 > div:nth-child(3)::before{animation-delay:1.6s;background:var(--t2)}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(99,102,241,.55)}80%,100%{box-shadow:0 0 0 12px rgba(99,102,241,0)}}
+@media (prefers-reduced-motion:reduce){h2.split .w,table tbody tr.row-hide{opacity:1;transform:none}.bubble,.scroll-cue,.burst{display:none}}
 </style>
 </head>
 
@@ -361,7 +420,8 @@ header nav > a:hover .text-accent{transform:translateY(-2px) rotate(-3deg)}
 <!-- ============ HOME ============ -->
 <section id="home" class="relative min-h-screen flex items-center pt-16 overflow-hidden">
   <canvas id="net" aria-hidden="true"></canvas>
-  <div class="hidden md:block" aria-hidden="true">
+    <a href="#about" class="scroll-cue hidden md:flex" aria-label="Scroll down"><span class="mouse"></span>Scroll</a>
+<div class="hidden md:block" aria-hidden="true">
     <div class="float-ico" style="top:16%;left:47%;animation-delay:-1s"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
     <div class="float-ico" style="bottom:14%;left:44%;animation-delay:-3s;animation-duration:7s"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
     <div class="float-ico" style="top:12%;right:4%;animation-delay:-2s;animation-duration:8s"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
@@ -382,6 +442,7 @@ header nav > a:hover .text-accent{transform:translateY(-2px) rotate(-3deg)}
         <h1 class="reveal d1 font-display font-bold text-5xl md:text-6xl lg:text-7xl leading-[1.05] tracking-tight mb-6">
           Building a Career in <span class="grad-text">Web Development.</span>
         </h1>
+        <p class="reveal d2 type-line mb-5" aria-hidden="true"><span class="tl-pre">&gt; career_path:</span><span id="typed"></span><span class="caret"></span></p>
         <p class="reveal d2 text-lg text-zinc-500 dark:text-zinc-400 leading-relaxed max-w-xl mb-8">
           I am <b class="text-zinc-800 dark:text-zinc-200 text-[0.9em]">MUHAMMAD ASHRAF BIN SHAARI</b>, a Computer Science (Internet Computing) student at UniSZA preparing for a career in Web Development with a specialisation in Web Application Security. This portfolio sets out my career direction, assesses my current capabilities and presents a structured plan to close the remaining competency gaps.
         </p>
@@ -859,6 +920,81 @@ function closeImageModal() {
    }
    for (const p of pts) { ctx.fillStyle = dark ? 'rgba(94,234,212,.8)' : 'rgba(20,184,166,.75)'; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); }
  })();
+})();
+
+// ===== Motion pack 2 =====
+(function(){
+ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const fine = matchMedia('(pointer: fine)').matches;
+
+ // section titles: wrap each word so they rise in one after another
+ document.querySelectorAll('section h2.reveal').forEach(h => {
+   const words = h.textContent.trim().split(/\s+/);
+   h.textContent = '';
+   words.forEach((w, i) => { const s = document.createElement('span'); s.className = 'w'; s.textContent = w;
+     s.style.transitionDelay = (0.15 + i * 0.07) + 's'; h.appendChild(s); if (i < words.length - 1) h.appendChild(document.createTextNode(' ')); });
+   h.classList.add('split');
+ });
+
+ // skills table rows slide in one by one
+ const tb = document.querySelector('table tbody');
+ if (tb && !reduce) {
+   const rows = [...tb.rows]; rows.forEach(r => r.classList.add('row-hide'));
+   new IntersectionObserver((es, o) => es.forEach(e => { if (!e.isIntersecting) return; o.disconnect();
+     rows.forEach((r, i) => setTimeout(() => r.classList.remove('row-hide'), 120 * i)); }), { threshold: .2 }).observe(tb);
+ }
+
+ // typewriter cycling through the three career pathways
+ const el = document.getElementById('typed');
+ if (el) {
+   const words = ['Web Developer', 'Web Application Security Specialist', 'Penetration Tester'];
+   if (reduce) el.textContent = words[1];
+   else { let w = 0, c = 0, del = false;
+     (function type(){ const word = words[w];
+       c += del ? -1 : 1; el.textContent = word.slice(0, c);
+       let wait = del ? 35 : 70;
+       if (!del && c === word.length) { del = true; wait = 1700; }
+       else if (del && c === 0) { del = false; w = (w + 1) % words.length; wait = 350; }
+       setTimeout(type, wait); })(); }
+ }
+
+ // hide the scroll cue once the visitor starts scrolling
+ const cue = document.querySelector('.scroll-cue');
+ if (cue) window.addEventListener('scroll', () => { cue.style.opacity = scrollY > 80 ? 0 : 1; }, { passive: true });
+
+ if (reduce) return;
+
+ // bubbles rising in the reflection section
+ const ref = document.getElementById('reflection');
+ if (ref) for (let i = 0; i < 14; i++) { const b = document.createElement('span'), s = 10 + Math.random() * 34;
+   b.className = 'bubble'; b.style.cssText = `width:${s}px;height:${s}px;left:${Math.random() * 100}%;animation-duration:${9 + Math.random() * 10}s;animation-delay:${-Math.random() * 15}s`;
+   ref.prepend(b); }
+
+ // click burst of small dots
+ const cols = ['#14D4C0', '#6366F1', '#8B5CF6', '#5EEAD4'];
+ document.addEventListener('click', e => { if (e.target.closest('#imageModal')) return;
+   for (let i = 0; i < 10; i++) { const d = document.createElement('span'), a = Math.PI * 2 * i / 10, r = 30 + Math.random() * 26;
+     d.className = 'burst'; d.style.left = e.clientX - 3 + 'px'; d.style.top = e.clientY - 3 + 'px'; d.style.background = cols[i % 4];
+     d.style.setProperty('--bx', Math.cos(a) * r + 'px'); d.style.setProperty('--by', Math.sin(a) * r + 'px');
+     document.body.appendChild(d); setTimeout(() => d.remove(), 750); } });
+
+ if (!fine) return;
+
+ // magnetic buttons
+ document.querySelectorAll('a.btn-ind, a.btn-ghost, a.btn-grad, #toTop').forEach(b => {
+   b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect();
+     b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px,${(e.clientY - r.top - r.height / 2) * .35}px)`; });
+   b.addEventListener('mouseleave', () => { b.style.transform = ''; });
+ });
+
+ // hero parallax: the direction card and floating icons follow the mouse a little
+ const home = document.getElementById('home');
+ const card = home && home.querySelector('.hero-card') && home.querySelector('.hero-card').parentElement;
+ const icons = home && home.querySelector('.float-ico') && home.querySelector('.float-ico').parentElement;
+ if (home) home.addEventListener('mousemove', e => { const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+   if (card && card.classList.contains('in')) card.style.transform = `translate(${x * -18}px,${y * -14}px)`;
+   if (icons) icons.style.transform = `translate(${x * 30}px,${y * 24}px)`; });
+ if (home) home.addEventListener('mouseleave', () => { if (card) card.style.transform = ''; if (icons) icons.style.transform = ''; });
 })();
 </script>
 </body>
