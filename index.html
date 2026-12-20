@@ -409,10 +409,15 @@ button.theme-spin svg{animation:spinIcon .6s cubic-bezier(.22,1,.36,1)}
 .pct{display:inline-block;margin-left:8px;font-size:11px;font-weight:700;color:#4F46E5;background:rgba(99,102,241,.1);padding:1px 7px;border-radius:999px}
 .dark .pct{color:#A5B4FC;background:rgba(165,180,252,.12)}
 /* evidence screenshots open like a curtain */
-.ev-card.reveal .shot{clip-path:inset(0 100% 0 0);transition:clip-path 1.1s cubic-bezier(.77,0,.18,1) .25s}
+/* evidence images: zoom-and-focus reveal, one after another */
+.ev-card.reveal .shot{opacity:0;transform:scale(.86) translateY(14px);filter:blur(8px);transition:opacity .8s ease .25s,transform 1s cubic-bezier(.22,1,.36,1) .25s,filter .8s ease .25s}
 .ev-card.reveal .grid > .shot:nth-child(2){transition-delay:.45s}
 .ev-card.reveal .grid > .shot:nth-child(3){transition-delay:.65s}
-.ev-card.reveal.in .shot{clip-path:inset(0 0 0 0)}
+.ev-card.reveal.in .shot{opacity:1;transform:none;filter:none}
+.ev-card.reveal.in .shot img{animation:imgFocus 1.6s cubic-bezier(.22,1,.36,1) .25s backwards}
+.ev-card.reveal.in .grid > .shot:nth-child(2) img{animation-delay:.45s}
+.ev-card.reveal.in .grid > .shot:nth-child(3) img{animation-delay:.65s}
+@keyframes imgFocus{from{transform:scale(1.35)}to{transform:scale(1)}}
 /* scrolling topic strip */
 .marquee{position:relative;overflow:hidden;padding:18px 0;border-top:1px solid rgba(139,92,246,.15);border-bottom:1px solid rgba(139,92,246,.15);
   background:linear-gradient(90deg,#1E1B4B,#26236B 50%,#0B3B40);-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
@@ -428,7 +433,7 @@ button.theme-spin svg{animation:spinIcon .6s cubic-bezier(.22,1,.36,1)}
 #career .ico{animation:icoFloat 4s ease-in-out infinite}
 #career article:nth-child(2) .ico{animation-delay:-1.3s}#career article:nth-child(3) .ico{animation-delay:-2.6s}
 @keyframes icoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@media (prefers-reduced-motion:reduce){.marquee .track,.hero-wave svg{animation:none}.ev-card.reveal .shot{clip-path:none}}
+@media (prefers-reduced-motion:reduce){.marquee .track,.hero-wave svg{animation:none}.ev-card.reveal .shot{opacity:1;transform:none;filter:none;transition:none}.ev-card.reveal.in .shot img{animation:none}}
 /* ===== Motion pack 4 ===== */
 /* loader: filling bar under the logo */
 #loader::after{content:'';width:150px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--t1),var(--t2)) 0 0/0% 100% no-repeat,rgba(255,255,255,.12);animation:loadBar 1.3s cubic-bezier(.22,1,.36,1) forwards}
