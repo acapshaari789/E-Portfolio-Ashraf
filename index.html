@@ -454,6 +454,10 @@ a:hover > .arr{animation:arrSlide .8s ease-in-out infinite}
   background:conic-gradient(from var(--ang),var(--t1),#6366F1,var(--t2),var(--t1));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .ev-card{position:relative}
 :is(#career article.card-h:not(.chosen),.ev-card):hover::after{opacity:1;animation:spinBorder 3s linear infinite}
+/* smoothness: keep the evidence images and the spinning border on their own GPU layers (no visual change) */
+.ev-card .shot{contain:paint}
+.ev-card .shot img{will-change:transform;backface-visibility:hidden}
+.ev-card::after{will-change:opacity;transform:translateZ(0)}
 /* soft-skill tiles flip in */
 .tile.t-hide{opacity:0;transform:perspective(700px) rotateX(-80deg) translateY(16px)}
 /* reflection promise line: highlighter sweep */
@@ -831,8 +835,8 @@ article.chosen .ico-solid::after{content:'';position:absolute;inset:0;border-rad
    <!-- EVIDENCE 01 -->
    <article class="reveal card-h ev-card rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden">
     <div class="grid grid-cols-2 gap-2 bg-zinc-100 dark:bg-zinc-900 p-2">
-     <div class="shot rounded-lg" data-shot><img src="images/ghalal-home.webp" style="object-position:0% 50%" alt="G-Halal Touch home page hero with consumer checklist" onclick="openImageModal(this)"><div class="empty">Add screenshot:<br>images/ghalal-home.webp</div></div>
-     <div class="shot rounded-lg" data-shot><img src="images/ghalal-dashboard.png" alt="G-Halal Touch home page with featured learning resources" onclick="openImageModal(this)"><div class="empty">Add screenshot:<br>images/ghalal-dashboard.png</div></div>
+     <div class="shot rounded-lg" data-shot><img src="images/thumb-ghalal-home.webp" data-full="images/ghalal-home.webp" loading="lazy" decoding="async" style="object-position:0% 50%" alt="G-Halal Touch home page hero with consumer checklist" onclick="openImageModal(this)"><div class="empty">Add screenshot:<br>images/ghalal-home.webp</div></div>
+     <div class="shot rounded-lg" data-shot><img src="images/thumb-ghalal-dashboard.webp" data-full="images/ghalal-dashboard.png" loading="lazy" decoding="async" alt="G-Halal Touch home page with featured learning resources" onclick="openImageModal(this)"><div class="empty">Add screenshot:<br>images/ghalal-dashboard.png</div></div>
     </div>
     <div class="p-6">
      <h3 class="font-display font-bold text-xl">G-Halal Touch: Laravel 12 web system</h3>
@@ -845,9 +849,9 @@ article.chosen .ico-solid::after{content:'';position:absolute;inset:0;border-rad
    <!-- EVIDENCE 02 -->
    <article class="reveal card-h ev-card rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden">
     <div class="grid grid-cols-3 gap-2 bg-zinc-100 dark:bg-zinc-900 p-2">
-     <div class="shot rounded-lg" data-shot><img src="images/security-nutritrack.webp" style="object-position:50% 30%" alt="NutriTrack mobile app poster" onclick="openImageModal(this)"><div class="empty">Add screenshot:<br>images/security-nutritrack.webp</div></div>
-     <div class="shot rounded-lg" data-shot><img src="images/security-sportverse.webp" alt="SportVerse web application shop page" onclick="openImageModal(this)"><div class="empty">Add screenshot:<br>images/security-sportverse.webp</div></div>
-     <div class="shot rounded-lg" data-shot><img src="images/security-app.png" alt="Sports court booking mobile app: login, booking, schedule, confirmation with QR code and admin dashboard" onclick="openImageModal(this)"><div class="empty">Add screenshot:<br>images/security-app.png</div></div>
+     <div class="shot rounded-lg" data-shot><img src="images/thumb-security-nutritrack.webp" data-full="images/security-nutritrack.webp" loading="lazy" decoding="async" style="object-position:50% 30%" alt="NutriTrack mobile app poster" onclick="openImageModal(this)"><div class="empty">Add screenshot:<br>images/security-nutritrack.webp</div></div>
+     <div class="shot rounded-lg" data-shot><img src="images/thumb-security-sportverse.webp" data-full="images/security-sportverse.webp" loading="lazy" decoding="async" alt="SportVerse web application shop page" onclick="openImageModal(this)"><div class="empty">Add screenshot:<br>images/security-sportverse.webp</div></div>
+     <div class="shot rounded-lg" data-shot><img src="images/thumb-security-app.webp" data-full="images/security-app.png" loading="lazy" decoding="async" alt="Sports court booking mobile app: login, booking, schedule, confirmation with QR code and admin dashboard" onclick="openImageModal(this)"><div class="empty">Add screenshot:<br>images/security-app.png</div></div>
     </div>
     <div class="p-6">
      <h3 class="font-display font-bold text-xl">Web and mobile application projects</h3>
@@ -866,9 +870,9 @@ article.chosen .ico-solid::after{content:'';position:absolute;inset:0;border-rad
    <!-- EVIDENCE 03 -->
    <article class="reveal card-h ev-card rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden">
     <div class="grid grid-cols-3 gap-2 bg-zinc-100 dark:bg-zinc-900 p-2">
-     <div class="shot rounded-lg" data-shot><img src="images/academic-1.webp" style="object-position:50% 55%" alt="Badminton rackets and shuttlecocks on court" onclick="openImageModal(this)"><div class="empty">Add coursework / lab screenshot:<br>images/academic-1.webp</div></div>
-     <div class="shot rounded-lg" data-shot><img src="images/academic-3.webp" style="object-position:50% 85%" alt="Group photo with friends" onclick="openImageModal(this)"><div class="empty">Add coursework / project screenshot:<br>images/academic-3.webp</div></div>
-     <div class="shot rounded-lg" data-shot><img src="images/academic-2.png" style="object-position:50% 25%" alt="Dean's Award certificate, Semester II Session 2024/2025, UniSZA" onclick="openImageModal(this)"><div class="empty">Add certificate:<br>images/academic-2.png</div></div>
+     <div class="shot rounded-lg" data-shot><img src="images/thumb-academic-1.webp" data-full="images/academic-1.webp" loading="lazy" decoding="async" style="object-position:50% 55%" alt="Badminton rackets and shuttlecocks on court" onclick="openImageModal(this)"><div class="empty">Add coursework / lab screenshot:<br>images/academic-1.webp</div></div>
+     <div class="shot rounded-lg" data-shot><img src="images/thumb-academic-3.webp" data-full="images/academic-3.webp" loading="lazy" decoding="async" style="object-position:50% 85%" alt="Group photo with friends" onclick="openImageModal(this)"><div class="empty">Add coursework / project screenshot:<br>images/academic-3.webp</div></div>
+     <div class="shot rounded-lg" data-shot><img src="images/thumb-academic-2.webp" data-full="images/academic-2.png" loading="lazy" decoding="async" style="object-position:50% 25%" alt="Dean's Award certificate, Semester II Session 2024/2025, UniSZA" onclick="openImageModal(this)"><div class="empty">Add certificate:<br>images/academic-2.png</div></div>
     </div>
     <div class="p-6">
      <h3 class="font-display font-bold text-xl">Academic achievement and student life</h3>
@@ -881,8 +885,8 @@ article.chosen .ico-solid::after{content:'';position:absolute;inset:0;border-rad
    <!-- EVIDENCE 04 -->
    <article class="reveal card-h ev-card rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden">
     <div class="grid grid-cols-2 gap-2 bg-zinc-100 dark:bg-zinc-900 p-2">
-     <div class="shot rounded-lg" data-shot><img src="images/job-1.png" style="object-position:0% 0%" alt="Indeed job advert: PHP Laravel Developer at Radii Global Sdn Bhd" onclick="openImageModal(this)"><div class="empty">Add job advert screenshot:<br>images/job-1.png</div></div>
-     <div class="shot rounded-lg" data-shot><img src="images/job-2.png" style="object-position:50% 0%" alt="Radii Global Sdn Bhd company website" onclick="openImageModal(this)"><div class="empty">Add job advert screenshot:<br>images/job-2.png</div></div>
+     <div class="shot rounded-lg" data-shot><img src="images/thumb-job-1.webp" data-full="images/job-1.png" loading="lazy" decoding="async" style="object-position:0% 0%" alt="Indeed job advert: PHP Laravel Developer at Radii Global Sdn Bhd" onclick="openImageModal(this)"><div class="empty">Add job advert screenshot:<br>images/job-1.png</div></div>
+     <div class="shot rounded-lg" data-shot><img src="images/thumb-job-2.webp" data-full="images/job-2.png" loading="lazy" decoding="async" style="object-position:50% 0%" alt="Radii Global Sdn Bhd company website" onclick="openImageModal(this)"><div class="empty">Add job advert screenshot:<br>images/job-2.png</div></div>
     </div>
     <div class="p-6">
      <h3 class="font-display font-bold text-xl">Industry and job-market evidence</h3>
@@ -983,7 +987,7 @@ function app() {
 function openImageModal(image) {
  const modal = document.getElementById('imageModal');
  const modalImage = document.getElementById('modalImage');
- modalImage.src = image.src; modalImage.alt = image.alt;
+ modalImage.src = image.dataset.full || image.src; modalImage.alt = image.alt;
  modal.classList.remove('hidden'); modal.classList.add('flex');
 }
 function closeImageModal() {
