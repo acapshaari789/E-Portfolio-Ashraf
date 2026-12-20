@@ -278,9 +278,6 @@ section > div > .mb-12 > h2.reveal.in::after{width:64px}
 .rip{position:absolute;border-radius:50%;transform:scale(0);background:rgba(255,255,255,.5);animation:ripple .65s ease-out forwards;pointer-events:none}
 .btn-ghost .rip{background:rgba(20,212,192,.35)}
 @keyframes ripple{to{transform:scale(4);opacity:0}}
-/* cursor glow (desktop only) */
-#glow{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;z-index:1;opacity:0;transition:opacity .4s;
-  background:radial-gradient(circle,rgba(20,212,192,.13),rgba(139,92,246,.07) 45%,transparent 70%)}
 /* back-to-top with progress ring */
 #toTop{position:fixed;right:22px;bottom:22px;z-index:55;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;
   background:rgba(255,255,255,.85);backdrop-filter:blur(8px);box-shadow:0 12px 28px -14px rgba(30,27,75,.6);color:#4F46E5;
@@ -312,7 +309,7 @@ header nav > a:hover .text-accent{transform:translateY(-2px) rotate(-3deg)}
   *,*::before,*::after{animation:none!important}
   #loader{display:none}
   .h-2 > .bg-accent{transform:none}
-  #net,#glow,.float-ico,.spark{display:none}
+  #net,.float-ico,.spark{display:none}
 }
 /* ===== Motion pack 2 ===== */
 /* icon layer fills the hero so it can drift as one piece */
@@ -379,7 +376,6 @@ header nav ul li:nth-child(5){animation-delay:.2s}header nav ul li:nth-child(6){
 <body class="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased">
 <!-- page loader -->
 <div id="loader" aria-hidden="true"><div class="ring"></div><div class="logo">ASH<span>FOLIO.</span></div></div>
-<div id="glow" aria-hidden="true"></div>
 <a href="#home" id="toTop" aria-label="Back to top">
   <svg class="ring" viewBox="0 0 52 52"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#14D4C0"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs>
     <circle cx="26" cy="26" r="23" stroke="rgba(139,92,246,.15)"/><circle id="ringBar" cx="26" cy="26" r="23" stroke="url(#rg)" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="144.5"/></svg>
@@ -885,12 +881,6 @@ function closeImageModal() {
    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
  });
 
- // cursor glow
- const glow = document.getElementById('glow');
- if (fine) { let gx = 0, gy = 0, cx = 0, cy = 0;
-   window.addEventListener('mousemove', e => { gx = e.clientX; gy = e.clientY; glow.style.opacity = 1; }, { passive: true });
-   document.addEventListener('mouseleave', () => glow.style.opacity = 0);
-   (function loop(){ cx += (gx - cx) * .12; cy += (gy - cy) * .12; glow.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); })(); }
 
  // hero network: drifting nodes joined by lines (a nod to computer networks)
  const cv = document.getElementById('net'); if (!cv) return;
