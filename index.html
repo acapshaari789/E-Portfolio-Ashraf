@@ -11,6 +11,19 @@
 <meta property="og:type" content="website">
 <title>Muhammad Ashraf bin Shaari | E-Portfolio</title>
 
+<script>
+// Smoothness: run scroll and mousemove handlers at most once per frame, with the latest event
+(function(){ const add = EventTarget.prototype.addEventListener, map = new WeakMap();
+  EventTarget.prototype.addEventListener = function(type, fn, opts){
+    if ((type === 'scroll' || type === 'mousemove') && typeof fn === 'function') {
+      let ev = null, queued = false;
+      const wrapped = function(e){ ev = e; if (queued) return; queued = true; const self = this; requestAnimationFrame(() => { queued = false; if (type === 'mousemove' && self instanceof Element && !self.matches(':hover')) return; fn.call(self, ev); }); };
+      map.set(fn, wrapped); return add.call(this, type, wrapped, opts); }
+    return add.call(this, type, fn, opts); };
+  const rem = EventTarget.prototype.removeEventListener;
+  EventTarget.prototype.removeEventListener = function(type, fn, opts){ return rem.call(this, type, map.get(fn) || fn, opts); };
+})();
+</script>
 <script src="https://cdn.tailwindcss.com"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -230,7 +243,7 @@ section > div > .mb-12 > h2::after{content:'';position:absolute;left:0;bottom:0;
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes pulseTxt{0%,100%{opacity:.55}50%{opacity:1}}
 /* hero: drifting aurora blobs, network canvas, floating icons, sparkles */
-#home > div.absolute.rounded-full{animation:drift 16s ease-in-out infinite alternate}
+#home > div.absolute.rounded-full{animation:drift 16s ease-in-out infinite alternate;will-change:transform}
 #home > div.absolute.rounded-full:nth-child(2){animation-duration:19s;animation-delay:-4s}
 #home > div.absolute.rounded-full:nth-child(3){animation-duration:22s;animation-delay:-8s}
 #home > div.absolute.rounded-full:nth-child(4){animation-duration:25s;animation-delay:-2s}
@@ -247,8 +260,8 @@ section > div > .mb-12 > h2::after{content:'';position:absolute;left:0;bottom:0;
 @keyframes twinkle{0%,100%{opacity:.15;transform:scale(.6) rotate(0)}50%{opacity:.9;transform:scale(1.15) rotate(90deg)}}
 /* course badge: light sweep */
 .hero-pill{position:relative;overflow:hidden}
-.hero-pill::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:sweep 4.5s ease-in-out infinite}
-@keyframes sweep{0%,60%{left:-60%}100%{left:140%}}
+.hero-pill::after{content:'';position:absolute;top:0;left:-60%;width:40%;will-change:transform;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:sweep 4.5s ease-in-out infinite}
+@keyframes sweep{0%,60%{transform:translateX(0) skewX(-20deg)}100%{transform:translateX(500%) skewX(-20deg)}}
 /* reveal variants */
 .reveal.zoom:not(.in){transform:scale(.92)}
 .reveal.from-l:not(.in){transform:translateX(-46px)}
@@ -339,7 +352,7 @@ table tbody tr{transition:opacity .5s ease,transform .6s cubic-bezier(.22,1,.36,
 /* evidence screenshots: light sweep on hover */
 .ev-card .shot::after{content:'';position:absolute;top:0;left:-75%;width:50%;height:100%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg)}
 .ev-card .shot:hover::after{animation:shotSweep .9s ease}
-@keyframes shotSweep{to{left:130%}}
+@keyframes shotSweep{to{transform:translateX(410%) skewX(-20deg)}}
 /* reflection card: rotating gradient border */
 @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
 #reflection .grad-border{background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--ang),var(--t1),#6366F1,var(--t2),var(--t1)) border-box;animation:spinBorder 6s linear infinite}
@@ -348,7 +361,7 @@ table tbody tr{transition:opacity .5s ease,transform .6s cubic-bezier(.22,1,.36,
 /* reflection: bubbles rising behind the content */
 #reflection{position:relative;overflow:hidden}
 #reflection > div{position:relative;z-index:1}
-.bubble{position:absolute;bottom:-40px;border-radius:50%;pointer-events:none;z-index:0;
+.bubble{position:absolute;will-change:transform;bottom:-40px;border-radius:50%;pointer-events:none;z-index:0;
   background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.7),rgba(20,212,192,.25) 45%,rgba(139,92,246,.18));animation:rise linear infinite}
 .dark .bubble{background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.25),rgba(20,212,192,.18) 45%,rgba(139,92,246,.14))}
 @keyframes rise{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:.9}50%{transform:translateY(-50vh) translateX(18px)}100%{transform:translateY(-110vh) translateX(-12px);opacity:0}}
@@ -414,7 +427,7 @@ button.theme-spin svg{animation:spinIcon .6s cubic-bezier(.22,1,.36,1)}
 /* scrolling topic strip */
 .marquee{position:relative;overflow:hidden;padding:18px 0;border-top:1px solid rgba(139,92,246,.15);border-bottom:1px solid rgba(139,92,246,.15);
   background:linear-gradient(90deg,#1E1B4B,#26236B 50%,#0B3B40);-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.marquee .track{display:flex;width:max-content;animation:marq 38s linear infinite}
+.marquee .track{display:flex;width:max-content;animation:marq 38s linear infinite;will-change:transform}
 .marquee:hover .track{animation-play-state:paused}
 .marquee .item{display:flex;align-items:center;gap:14px;padding:0 22px;font-family:'PT Sans',sans-serif;font-weight:700;font-size:1.15rem;color:#fff;white-space:nowrap}
 .marquee .item::after{content:'✦';color:#5EEAD4;font-size:.9rem;margin-left:22px}
@@ -448,7 +461,7 @@ a:hover > .arr{animation:arrSlide .8s ease-in-out infinite}
 .photo-frame img{transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .2s}
 .photo-frame:hover img{transform:scale(1.06)}
 .photo-frame::after{content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:photoSweep 6s ease-in-out infinite 2s}
-@keyframes photoSweep{0%,75%{left:-80%}100%{left:140%}}
+@keyframes photoSweep{0%,75%{transform:translateX(0) skewX(-20deg)}100%{transform:translateX(440%) skewX(-20deg)}}
 /* rotating gradient border on card hover */
 :is(#career article.card-h:not(.chosen),.ev-card)::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:3;opacity:0;transition:opacity .35s;
   background:conic-gradient(from var(--ang),var(--t1),#6366F1,var(--t2),var(--t1));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
@@ -1077,7 +1090,7 @@ function closeImageModal() {
      if (d < 120) { p.x += dx / d * 1.2; p.y += dy / d * 1.2; }
    }
    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
-     const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+     const a = pts[i], b = pts[j], ddx = a.x - b.x, ddy = a.y - b.y, d2 = ddx * ddx + ddy * ddy; if (d2 >= 19600) continue; const d = Math.sqrt(d2);
      if (d < 140) { ctx.strokeStyle = `rgba(${dark ? '94,234,212' : '79,70,229'},${(1 - d / 140) * .55})`; ctx.lineWidth = 1;
        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
    }
@@ -1297,7 +1310,7 @@ function closeImageModal() {
  // big faint numbers behind section titles, drifting on scroll
  const heads = [...document.querySelectorAll('section .mb-12')];
  const nums = heads.map((h, i) => { const s = document.createElement('span'); s.className = 'bg-num'; s.setAttribute('aria-hidden', 'true'); s.textContent = String(i + 1).padStart(2, '0'); h.prepend(s); return s; });
- if (!reduce) { const drift = () => nums.forEach(s => { const r = s.parentElement.getBoundingClientRect(); s.style.transform = `translateY(${(r.top - innerHeight / 2) * -0.12}px)`; });
+ if (!reduce) { const drift = () => { const tops = nums.map(s => s.parentElement.getBoundingClientRect().top); nums.forEach((s, i) => { s.style.transform = `translateY(${(tops[i] - innerHeight / 2) * -0.12}px)`; }); };
    window.addEventListener('scroll', () => requestAnimationFrame(drift), { passive: true }); drift(); }
 
  // About details and the three info columns appear one after another
