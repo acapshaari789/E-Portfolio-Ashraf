@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en" x-data="app()" :class="{'dark':dark}" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="E-portfolio of Muhammad Ashraf bin Shaari: exploring a career in Web Development with a focus on Web Application Security.">
+<meta name="keywords" content="web development, web application security, secure coding, OWASP, network security, career portfolio">
+<meta name="author" content="Muhammad Ashraf bin Shaari">
+<meta property="og:title" content="Muhammad Ashraf bin Shaari | Web Application Security E-Portfolio">
+<meta property="og:description" content="Career exploration, skills self-assessment and development plan towards becoming a Web Application Security Specialist.">
+<meta property="og:type" content="website">
+<title>Muhammad Ashraf bin Shaari | E-Portfolio</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      fontFamily: { display: ['PT Sans','sans-serif'], body: ['DM Sans','sans-serif'] },
+      colors: { accent: '#14D4C0', 'accent-light': '#5EEAD4',
+        zinc: { 50:'#F7F7FC', 100:'#F0F0F8', 200:'#E3E3F0', 300:'#CCCCE0', 400:'#9494AE', 500:'#6B6B85', 600:'#4F4F68', 700:'#34325A', 800:'#24224A', 900:'#17153A', 950:'#0C0B24' } }
+    }
+  }
+}
+</script>
+
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{font-family:'DM Sans',sans-serif}
+h1,h2,h3,h4,h5,h6{font-family:'PT Sans',sans-serif}
+body{transition:background-color .3s,color .3s}
+
+/* noise overlay */
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E")}
+
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#14D4C0;border-radius:99px}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .6s cubic-bezier(.4,0,.2,1),transform .6s cubic-bezier(.4,0,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+.nl{position:relative}
+.nl::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1.5px;background:currentColor;transition:width .22s cubic-bezier(.4,0,.2,1)}
+.nl:hover::after,.nl.on::after{width:100%}
+.nl.on{font-weight:500}
+
+.shimmer{position:relative;overflow:hidden}
+.shimmer::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:rgba(255,255,255,.18);transform:skewX(-20deg);transition:left .4s cubic-bezier(.4,0,.2,1)}
+.shimmer:hover::after{left:160%}
+
+.card-h{transition:transform .28s cubic-bezier(.4,0,.2,1),border-color .18s}
+.card-h:hover{transform:translateY(-4px)}
+
+/* PLACEHOLDER: anything still to be filled in by Ashraf. Delete the class once the real text is in. */
+.ph{background:rgba(20,212,192,.12);border:1px dashed #14D4C0;border-radius:6px;padding:0 .35em;color:#0F766E}
+.dark .ph{color:#5EEAD4}
+
+/* Evidence image slot: shows a dashed box until the image file exists */
+.shot{position:relative;height:14rem;background:#e4e4e7;overflow:hidden}
+.dark .shot{background:#27272a}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;cursor:pointer;transition:opacity .2s}
+.shot img:hover{opacity:.8}
+.shot .empty{position:absolute;inset:.5rem;border:1.5px dashed #a1a1aa;border-radius:.75rem;display:none;align-items:center;justify-content:center;text-align:center;padding:1rem;font-size:.75rem;color:#71717a}
+.shot.missing img{display:none}
+.shot.missing .empty{display:flex}
+
+[x-cloak]{display:none!important}
+
+/* ===== Turquoise premium polish ===== */
+:root{--t1:#14D4C0;--t2:#8B5CF6;--t3:#0D9488;--ind:#1E1B4B;--ind2:#312E81}
+/* gradient headline and stats */
+.grad-text{background:linear-gradient(100deg,var(--t3) 0%,var(--t1) 40%,#6366F1 75%,var(--t2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dark .grad-text{background-image:linear-gradient(100deg,#5EEAD4,#A5B4FC,#C4B5FD)}
+/* course badge */
+.hero-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border:1px solid rgba(20,212,192,.45);border-radius:999px;background:rgba(20,212,192,.08);font-size:12px;color:var(--t3)!important;backdrop-filter:blur(6px)}
+.dark .hero-pill{color:#5EEAD4!important}
+.hero-pill svg{width:15px;height:15px}
+@media(max-width:640px){.hero-pill{letter-spacing:.06em;font-size:11px;padding:6px 12px}}
+/* gradient buttons */
+.btn-grad{background:linear-gradient(120deg,var(--t3),var(--t1) 45%,var(--t2));background-size:160% 100%;color:#fff;box-shadow:0 8px 22px -10px rgba(99,102,241,.7);transition:background-position .4s}
+.btn-grad:hover{background-position:100% 0}
+#home a.bg-zinc-900{box-shadow:0 10px 24px -12px rgba(0,0,0,.55)}
+/* section labels with a short turquoise rule */
+p.uppercase.tracking-widest.text-accent:not(.hero-pill):not(.info-plain *){display:flex;align-items:center;gap:10px}
+p.uppercase.tracking-widest.text-accent:not(.hero-pill):not(.info-plain *)::before{content:'';width:26px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--t1),var(--t2))}
+/* icon tiles */
+.ico{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  background:rgba(20,212,192,.12);color:var(--t3);border:1px solid rgba(20,212,192,.3)}
+.dark .ico{color:#5EEAD4;background:rgba(20,212,192,.1)}
+.ico svg{width:22px;height:22px}
+.ico-solid{background:linear-gradient(135deg,var(--t1),var(--t2))!important;color:#fff!important;border:none;box-shadow:0 8px 20px -8px rgba(139,92,246,.8)}
+.ico-sm{width:38px;height:38px;border-radius:11px}
+.ico-sm svg{width:18px;height:18px}
+/* cards: softer, layered shadows and a turquoise hover edge */
+.card-h{box-shadow:0 1px 2px rgba(15,23,42,.04),0 12px 32px -20px rgba(15,23,42,.25)}
+.card-h:hover{box-shadow:0 2px 4px rgba(15,23,42,.05),0 24px 48px -24px rgba(13,148,136,.45);border-color:rgba(20,212,192,.55)!important}
+/* chosen career card: deep gradient with glowing turquoise border */
+article.chosen{background:linear-gradient(160deg,#1E1B4B 0%,#26236B 50%,#0B3B40 100%)!important;border:1px solid rgba(20,212,192,.55)!important;
+  box-shadow:0 0 0 1px rgba(20,212,192,.15),0 30px 60px -28px rgba(99,102,241,.6)}
+/* skill bars */
+.h-2 > .bg-accent{background:linear-gradient(90deg,var(--t1),#6366F1,var(--t2))}
+/* development plan: turquoise timeline edge and month pill */
+#plan article{position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+#plan article::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--t1),#6366F1,var(--t2))}
+#plan article:hover{transform:translateX(4px);box-shadow:0 18px 40px -26px rgba(13,148,136,.5)}
+#plan article > div:first-child > p.text-accent{display:inline-block;background:rgba(20,212,192,.12);color:var(--t3)!important;padding:3px 11px;border-radius:999px;font-size:11px;letter-spacing:.08em;margin-bottom:6px}
+.dark #plan article > div:first-child > p.text-accent{color:#5EEAD4!important}
+/* table */
+table thead{background:linear-gradient(90deg,var(--ind),var(--ind2) 60%,#0B3B40)!important}
+table thead th{color:#fff!important;font-weight:600}
+table tbody tr{transition:background .2s}
+table tbody tr:hover{background:rgba(20,212,192,.06)}
+/* reference links */
+#evidence a.block{position:relative;padding-right:3rem;transition:transform .2s,box-shadow .2s,border-color .2s}
+#evidence a.block::after{content:'↗';position:absolute;right:1.25rem;top:50%;transform:translateY(-50%);color:var(--t2);font-weight:700;transition:transform .2s}
+#evidence a.block:hover{transform:translateY(-3px);box-shadow:0 16px 32px -22px rgba(13,148,136,.55)}
+#evidence a.block:hover::after{transform:translate(3px,-55%)}
+/* promise line */
+#reflection p.font-display{border-left:3px solid var(--t1);padding-left:14px}
+/* footer */
+.site-foot{background:linear-gradient(120deg,var(--ind),#0F172A 60%,#0B2E33);color:#fff;border-top:2px solid transparent;border-image:linear-gradient(90deg,var(--t3),var(--t1),var(--t2)) 1}
+.site-foot .text-zinc-400{color:#E2E8F0!important}
+.site-foot .text-zinc-500{color:#5EEAD4!important}
+/* hero target-career card and soft-skills panel in indigo */
+#home div.bg-zinc-900,#skills div.bg-zinc-900{background:linear-gradient(150deg,#1E1B4B,#26236B 60%,#0B3B40)!important;border-color:rgba(139,92,246,.35)!important}
+/* ===== One palette everywhere: turquoise + indigo + violet ===== */
+::selection{background:rgba(139,92,246,.25)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--t1),var(--t2))!important}
+.nl::after{background:linear-gradient(90deg,var(--t1),var(--t2))!important;height:2px!important}
+.hero-pill{border-color:rgba(139,92,246,.35)!important;background:linear-gradient(90deg,rgba(20,212,192,.1),rgba(139,92,246,.1))!important}
+.btn-ind{background:linear-gradient(120deg,var(--ind),#3730A3 55%,var(--t2));background-size:160% 100%;box-shadow:0 10px 24px -12px rgba(67,56,202,.7);transition:background-position .4s}
+.btn-ind:hover{background-position:100% 0}
+.panel-ind{background:linear-gradient(150deg,#1E1B4B,#26236B 60%,#0B3B40)!important;border:1px solid rgba(139,92,246,.35)}
+.hero-card{background:linear-gradient(150deg,rgba(20,212,192,.10),rgba(139,92,246,.10))!important;border-color:rgba(139,92,246,.22)!important}
+.dark .hero-card{background:linear-gradient(150deg,rgba(20,212,192,.08),rgba(139,92,246,.12))!important}
+/* light sections with a soft turquoise-to-lavender wash */
+html:not(.dark) :is(#career,#plan,#reflection){background:linear-gradient(180deg,#F2FBFA 0%,#F6F4FF 100%)!important}
+/* icon tiles in both colours */
+.ico:not(.ico-solid){background:linear-gradient(135deg,rgba(20,212,192,.14),rgba(139,92,246,.14));border-color:rgba(139,92,246,.25);color:#4F46E5}
+.dark .ico:not(.ico-solid){color:#A5B4FC}
+/* month pill */
+#plan article > div:first-child > p.text-accent{background:linear-gradient(90deg,rgba(20,212,192,.15),rgba(139,92,246,.15))!important}
+/* hover edges in violet */
+.card-h:hover,#evidence a.block:hover{border-color:rgba(139,92,246,.55)!important}
+table tbody tr:hover{background:linear-gradient(90deg,rgba(20,212,192,.06),rgba(139,92,246,.06))}
+#reflection p.font-display{border-left:0;padding-left:16px;position:relative}
+#reflection p.font-display::before{content:'';position:absolute;left:0;top:2px;bottom:2px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--t1),var(--t2))}
+.ph{border-color:var(--t2)!important;background:rgba(139,92,246,.08)!important;color:#5B21B6!important}
+.dark .ph{color:#C4B5FD!important}
+/* ===== Headings in the same palette ===== */
+/* main titles: indigo to violet gradient (light), soft lavender to turquoise (dark) */
+:is(h1,h2):not(.panel-ind *):not(.chosen *){width:fit-content;max-width:100%;
+  background:linear-gradient(100deg,#1E1B4B 0%,#3730A3 55%,#7C3AED 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.dark :is(h1,h2):not(.panel-ind *):not(.chosen *){background-image:linear-gradient(100deg,#EEF2FF 0%,#C7D2FE 55%,#C4B5FD 100%)}
+/* hero: keep "Web Development." in its turquoise-violet gradient */
+h1 .grad-text{-webkit-text-fill-color:transparent}
+/* card and sub headings: deep indigo (light), pale indigo (dark) */
+:is(h3,h4):not(.panel-ind *):not(.chosen *):not(#home div.bg-zinc-900 *):not(#skills div.bg-zinc-900 *){color:#312E81!important}
+.dark :is(h3,h4):not(.panel-ind *):not(.chosen *):not(#home div.bg-zinc-900 *):not(#skills div.bg-zinc-900 *){color:#C7D2FE!important}
+/* headings inside the indigo panels stay white */
+:is(.panel-ind,.chosen,#home div.bg-zinc-900,#skills div.bg-zinc-900) :is(h2,h3,h4){color:#fff!important;background:none;-webkit-text-fill-color:#fff}
+/* hero direction card titles and the promise line follow the palette */
+#home .hero-card .bg-white h2,.dark #home .hero-card h2{-webkit-text-fill-color:initial}
+html:not(.dark) #reflection p.font-display{color:#312E81}
+.dark #reflection p.font-display{color:#C7D2FE}
+/* ===== Polish 2: glass, gradient borders, gentle motion ===== */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,var(--t1),#6366F1,var(--t2));box-shadow:0 0 12px rgba(99,102,241,.6);transition:width .1s linear}
+.glass-head{background:rgba(255,255,255,.72);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid rgba(139,92,246,.15);box-shadow:0 8px 30px -18px rgba(30,27,75,.35)}
+.dark .glass-head{background:rgba(12,11,36,.72);border-bottom-color:rgba(139,92,246,.25)}
+/* slow shimmer across the gradient headline */
+.grad-text{background-size:200% auto!important;animation:sheen 6s ease-in-out infinite alternate}
+@keyframes sheen{from{background-position:0% 50%}to{background-position:100% 50%}}
+/* ghost button */
+.btn-ghost{border:1px solid rgba(139,92,246,.35);background:rgba(255,255,255,.6);backdrop-filter:blur(6px);transition:all .25s}
+.btn-ghost:hover{border-color:var(--t1);color:var(--t3);box-shadow:0 8px 20px -12px rgba(20,212,192,.7)}
+.dark .btn-ghost{background:rgba(255,255,255,.04)}
+.dark .btn-ghost:hover{color:#5EEAD4}
+/* arrows nudge on hover */
+a.btn-ind,a.btn-grad{transition:transform .25s,background-position .4s,box-shadow .25s}
+a.btn-ind:hover,a.btn-grad:hover{transform:translateY(-2px)}
+/* floating hero card */
+.hero-card{animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+/* gradient border helper */
+.grad-border{border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,var(--t1),#6366F1,var(--t2)) border-box;box-shadow:0 24px 50px -30px rgba(30,27,75,.35)}
+.dark .grad-border{background:linear-gradient(#17153A,#17153A) padding-box,linear-gradient(135deg,var(--t1),#6366F1,var(--t2)) border-box}
+.photo-frame{border:2px solid transparent;background:linear-gradient(#F0F0F8,#F0F0F8) padding-box,linear-gradient(135deg,var(--t1),#6366F1,var(--t2)) border-box;box-shadow:0 24px 50px -24px rgba(99,102,241,.55)}
+.dark .photo-frame{background:linear-gradient(#24224A,#24224A) padding-box,linear-gradient(135deg,var(--t1),#6366F1,var(--t2)) border-box}
+/* soft-skill tiles: glass on indigo */
+.tile{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);transition:background .25s,border-color .25s,transform .25s}
+.tile:hover{background:rgba(20,212,192,.10);border-color:rgba(94,234,212,.5);transform:translateY(-3px)}
+.tile b{color:#fff}
+/* white career cards: gradient top line */
+#career article.card-h:not(.chosen){position:relative;overflow:hidden}
+#career article.card-h:not(.chosen)::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--t1),#6366F1,var(--t2))}
+/* chosen card: soft pulsing glow */
+article.chosen{animation:glow 4s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 1px rgba(20,212,192,.15),0 30px 60px -28px rgba(99,102,241,.55)}50%{box-shadow:0 0 0 1px rgba(20,212,192,.35),0 30px 70px -24px rgba(20,212,192,.55)}}
+/* evidence screenshots zoom on hover */
+.ev-card .shot img{transition:transform .5s,opacity .2s}
+.ev-card:hover .shot img{transform:scale(1.04)}
+.ev-card{background:#fff}
+.dark .ev-card{background:#17153A}
+/* section headings: short gradient underline */
+section > div > .mb-12 > h2{position:relative;padding-bottom:14px}
+section > div > .mb-12 > h2::after{content:'';position:absolute;left:0;bottom:0;width:64px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--t1),#6366F1,var(--t2))}
+@media (prefers-reduced-motion:reduce){.grad-text,.hero-card,article.chosen{animation:none}}
+/* ===== Static headings: solid colours, no gradient or animation ===== */
+:is(h1,h2):not(.panel-ind *):not(.chosen *){background:none!important;-webkit-text-fill-color:currentColor!important;color:#1E1B4B!important}
+.dark :is(h1,h2):not(.panel-ind *):not(.chosen *){color:#FFFFFF!important}
+.grad-text{background:none!important;-webkit-text-fill-color:currentColor!important;color:#12BFAE!important;animation:none!important}
+.dark .grad-text{color:#5EEAD4!important}
+:is(.panel-ind,.chosen,#home div.bg-zinc-900,#skills div.bg-zinc-900) :is(h2,h3,h4){color:#fff!important;-webkit-text-fill-color:#fff!important}
+</style>
+</head>
+
+<body class="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased">
+<div id="progress" aria-hidden="true"></div>
+<header class="fixed inset-x-0 top-0 z-50 transition-all duration-300"
+  :class="sc?'glass-head':''">
+  <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between" aria-label="Main navigation">
+    <a href="#home" class="font-display font-bold text-xl tracking-tight relative z-10">
+      <span class="text-zinc-900 dark:text-white">ASH</span><span class="text-accent">FOLIO.</span>
+    </a>
+    <ul class="hidden lg:flex items-center gap-6 text-sm" role="list">
+      <template x-for="l in links" :key="l.id">
+        <li><a :href="'#'+l.id" x-text="l.label" class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors" :class="s===l.id?'on !text-zinc-900 dark:!text-white':''"></a></li>
+      </template>
+    </ul>
+    <div class="flex items-center gap-3">
+      <button @click="dark=!dark" class="w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors" :aria-label="dark?'Light mode':'Dark mode'">
+        <svg x-show="!dark" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg x-show="dark" x-cloak class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+      </button>
+      <a href="#evidence" class="hidden md:inline-flex items-center gap-2 shimmer btn-grad text-sm font-medium px-5 py-2 rounded-full hover:bg-accent-light transition-colors">View Evidence →</a>
+      <button @click="mm=!mm" class="lg:hidden w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800" :aria-expanded="mm" aria-label="Toggle menu">
+        <svg x-show="!mm" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg x-show="mm" x-cloak class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div x-show="mm" x-cloak x-transition class="lg:hidden bg-white dark:bg-zinc-950 border-t border-zinc-100 dark:border-zinc-900">
+    <ul class="flex flex-col px-6 py-5 gap-4 text-sm font-medium">
+      <template x-for="l in links" :key="l.id"><li><a :href="'#'+l.id" @click="mm=false" x-text="l.label"></a></li></template>
+    </ul>
+  </div>
+</header>
+
+<main>
+<!-- ============ HOME ============ -->
+<section id="home" class="relative min-h-screen flex items-center pt-16 overflow-hidden">
+  <div class="absolute bottom-0 right-1/3 w-80 h-80 bg-indigo-300/10 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="absolute top-1/4 right-0 w-96 h-96 bg-accent/10 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="absolute -top-10 left-1/3 w-72 h-72 bg-violet-400/15 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="absolute bottom-1/4 left-0 w-64 h-64 bg-zinc-200/50 dark:bg-zinc-800/30 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="relative z-10 max-w-6xl mx-auto px-6 py-24 w-full">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <p class="reveal hero-pill text-sm font-medium text-accent tracking-widest uppercase mb-6"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>CSA30203 · Individual E-Portfolio</p>
+        <h1 class="reveal d1 font-display font-bold text-5xl md:text-6xl lg:text-7xl leading-[1.05] tracking-tight mb-6">
+          Building a Career in <span class="grad-text">Web Development.</span>
+        </h1>
+        <p class="reveal d2 text-lg text-zinc-500 dark:text-zinc-400 leading-relaxed max-w-xl mb-8">
+          I am <b class="text-zinc-800 dark:text-zinc-200 text-[0.9em]">MUHAMMAD ASHRAF BIN SHAARI</b>, a Computer Science (Internet Computing) student at UniSZA preparing for a career in Web Development with a specialisation in Web Application Security. This portfolio sets out my career direction, assesses my current capabilities and presents a structured plan to close the remaining competency gaps.
+        </p>
+        <div class="reveal d3 flex flex-wrap gap-4">
+          <a href="#career" class="shimmer inline-flex items-center gap-2 btn-ind text-white font-medium px-7 py-3.5 rounded-full text-sm">Explore my career →</a>
+          <a href="#skills" class="inline-flex items-center gap-2 btn-ghost px-7 py-3.5 rounded-full text-sm">View my skills</a>
+        </div>
+        <div class="reveal d4 grid grid-cols-3 gap-5 mt-12 pt-8 border-t border-zinc-100 dark:border-zinc-900">
+          <div><p class="font-display font-bold text-2xl md:text-3xl">01</p><p class="text-xs text-zinc-500 mt-1">Career focus</p></div>
+          <div><p class="font-display font-bold text-2xl md:text-3xl">03</p><p class="text-xs text-zinc-500 mt-1">Career pathways</p></div>
+          <div><p class="font-display font-bold text-2xl md:text-3xl">06</p><p class="text-xs text-zinc-500 mt-1">Month plan</p></div>
+        </div>
+      </div>
+      <div class="reveal d2">
+        <div class="relative rounded-3xl overflow-hidden hero-card bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-7 md:p-9">
+          
+          <div class="absolute -top-16 -right-16 w-48 h-48 bg-accent/15 rounded-full blur-2xl"></div>
+          <p class="text-xs uppercase tracking-widest text-accent font-bold mb-6">My career direction</p>
+          <div class="space-y-4 relative">
+            <div class="rounded-2xl bg-white dark:bg-zinc-800 p-5 border border-zinc-100 dark:border-zinc-700">
+              <p class="text-xs text-zinc-500 mb-1">Initial aspiration</p><h2 class="font-display font-bold text-2xl">Web Developer</h2>
+              <p class="text-sm text-zinc-500 mt-2">Design, develop and maintain functional, responsive websites and web applications.</p>
+            </div>
+            <div class="flex justify-center text-accent text-xl">↓</div>
+            <div class="rounded-2xl bg-zinc-900 dark:bg-zinc-700 text-white p-5">
+              <p class="text-xs text-teal-200 mb-1">Long-term direction</p><h2 class="font-display font-bold text-2xl">Web Application Security Specialist</h2>
+              <p class="text-sm text-zinc-300 mt-2">Identify, remediate and prevent vulnerabilities in web applications and APIs before they can be exploited.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT ME -->
+    <div id="about" class="mt-20 pt-12 border-t border-zinc-100 dark:border-zinc-900">
+      <div class="grid md:grid-cols-3 gap-10 items-center">
+        <div class="reveal md:col-span-1">
+          <!-- To use a real photo: save it as e-portfolio/images/me.webp -->
+          <div class="shot !h-96 rounded-2xl photo-frame" data-shot>
+            <img src="images/me.webp" style="object-position:50% 68%" alt="Profile picture of Muhammad Ashraf bin Shaari" onclick="openImageModal(this)">
+            <div class="empty !border-0 !inset-0 bg-gradient-to-br from-zinc-900 to-zinc-700 !text-white flex-col gap-2">
+              <span class="font-display font-bold text-6xl tracking-tight">MA<span class="text-accent">.</span></span>
+              <span class="text-[11px] text-zinc-300">Add photo: images/me.webp</span>
+            </div>
+          </div>
+        </div>
+        <div class="reveal d1 md:col-span-2">
+          <p class="text-xs font-bold text-accent tracking-widest uppercase mb-3">Get to know me</p>
+          <h2 class="font-display font-bold text-3xl md:text-4xl mb-5">About Me</h2>
+          <p class="text-sm text-zinc-500 leading-relaxed mb-6">
+            I am a computing student with hands-on experience developing web applications using Laravel and PHP. Building systems with authentication, user roles and administrative panels led me to examine how such systems can be attacked and how they should be defended. This interest has shaped my decision to pursue a career in web application security.
+          </p>
+          <div class="grid sm:grid-cols-2 gap-5 text-sm">
+            <div><p class="text-xs text-zinc-400 mb-1">Full Name</p><p class="font-semibold">MUHAMMAD ASHRAF BIN SHAARI</p></div>
+            <div><p class="text-xs text-zinc-400 mb-1">Programme</p><p class="font-semibold">Computer Science (Internet Computing)</p></div>
+            <div><p class="text-xs text-zinc-400 mb-1">University</p><p class="font-semibold">Universiti Sultan Zainal Abidin (UniSZA)</p></div>
+            <div><p class="text-xs text-zinc-400 mb-1">Field of Interest</p><p class="font-semibold">Web Development &amp; Web Application Security</p></div>
+            <div><p class="text-xs text-zinc-400 mb-1">Career Goal</p><p class="font-semibold">Web Application Security Specialist</p></div>
+            <div><p class="text-xs text-zinc-400 mb-1">Current Status</p><p class="font-semibold">Computing Student</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-20 pt-8 border-t border-zinc-100 dark:border-zinc-900 grid md:grid-cols-3 gap-8 info-plain">
+      <div><p class="text-xs uppercase tracking-widest text-accent mb-2">Academic background</p><p class="font-semibold">Faculty of Informatics &amp; Computing – UniSZA</p><p class="text-sm text-zinc-500 mt-1">Currently enrolled in CSA30203 – Special Topics in Computer Network Security, alongside courses in programming and database systems.</p></div>
+      <div><p class="text-xs uppercase tracking-widest text-accent mb-2">Computing interests</p><p class="font-semibold">Web apps · Secure coding · API security</p><p class="text-sm text-zinc-500 mt-1">Particular interest in back-end development: authentication, role management, database design and the access-control rules that govern what each user is permitted to do.</p></div>
+      <div><p class="text-xs uppercase tracking-widest text-accent mb-2">Work that interests me</p><p class="font-semibold">Applications people can trust</p><p class="text-sm text-zinc-500 mt-1">Developing reliable systems and verifying them rigorously to ensure that user accounts and data remain protected.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAREER ============ -->
+<section id="career" class="py-24 bg-zinc-50 dark:bg-zinc-900/40">
+ <div class="max-w-6xl mx-auto px-6">
+  <div class="mb-12"><p class="reveal text-xs font-medium text-accent tracking-widest uppercase mb-3">Career exploration</p><h2 class="reveal d1 font-display font-bold text-4xl md:text-5xl">Three pathways where web meets security</h2><p class="reveal d2 text-zinc-500 mt-4 max-w-3xl">I evaluated three computing careers that connect web development with network and application security, and selected the pathway that best aligns with my interests and strengths.</p></div>
+  <div class="grid lg:grid-cols-3 gap-5">
+   <article class="reveal d1 card-h bg-white dark:bg-zinc-900 rounded-2xl p-7 border border-zinc-100 dark:border-zinc-800">
+    <div class="ico mb-5"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+    <span class="text-accent text-sm font-bold">01 / DEVELOPMENT</span><h3 class="font-display font-bold text-2xl mt-3 mb-3">Web Developer</h3>
+    <p class="text-sm text-zinc-500 leading-relaxed mb-5">Designs, develops and maintains websites and web applications across the full stack, from the user interface to the server and database.</p>
+    <ul class="text-sm space-y-2 text-zinc-600 dark:text-zinc-400">
+     <li><b class="text-zinc-800 dark:text-zinc-200">Responsibilities:</b> Develop front-end interfaces and back-end functionality, design databases, integrate APIs, and test, deploy and maintain applications.</li>
+     <li><b class="text-zinc-800 dark:text-zinc-200">Technical skills:</b> HTML, CSS, JavaScript, PHP/Laravel, SQL, REST APIs, Git and deployment basics.</li>
+     <li><b class="text-zinc-800 dark:text-zinc-200">Personal skills:</b> Problem-solving, attention to detail, client communication and teamwork.</li>
+     <li><b class="text-zinc-800 dark:text-zinc-200">Qualifications:</b> Diploma or degree in computer science, software engineering or a related field, supported by a project portfolio.</li>
+     <li><b class="text-zinc-800 dark:text-zinc-200">Industries:</b> Software houses, e-commerce, digital agencies, education, finance and government.</li>
+     <li><b class="text-zinc-800 dark:text-zinc-200">Progression:</b> Junior Developer → Web Developer → Senior / Full-Stack Developer → Technical Lead.</li>
+    </ul>
+    <p class="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800 text-xs text-zinc-500">Security relevance: developers form the first line of defence through input validation, parameterised queries, password hashing and HTTPS.</p>
+   </article>
+   <article class="reveal d2 card-h bg-zinc-900 dark:bg-zinc-800 rounded-2xl p-7 border border-zinc-800 text-white chosen">
+    <div class="ico ico-solid mb-5"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+    <span class="text-teal-200 text-sm font-bold">02 / MY SELECTED CAREER</span><h3 class="font-display font-bold text-2xl mt-3 mb-3">Web Application Security Specialist</h3>
+    <p class="text-sm text-zinc-300 leading-relaxed mb-5">Protects web applications and APIs by embedding security throughout the development lifecycle and by identifying and remediating weaknesses before they can be exploited.</p>
+    <ul class="text-sm space-y-2 text-zinc-300">
+     <li><b class="text-white">Responsibilities:</b> Secure code review, threat modelling, vulnerability assessment, hardening of authentication and APIs, and advising developers on remediation.</li>
+     <li><b class="text-white">Technical skills:</b> OWASP Top 10, SQL injection and XSS prevention, authentication/authorisation, session security, TLS, API security and tools such as Burp Suite and OWASP ZAP.</li>
+     <li><b class="text-white">Personal skills:</b> Analytical thinking, intellectual curiosity, clear reporting, professional ethics and the ability to communicate risk to non-technical stakeholders.</li>
+     <li><b class="text-white">Qualifications:</b> A degree in computing or cybersecurity; certifications such as ISC2 CC, CompTIA Security+ or specialised web-security credentials support career progression.</li>
+     <li><b class="text-white">Industries:</b> Banking, fintech, e-commerce, government, telecommunications, SaaS and security consultancies.</li>
+     <li><b class="text-white">Progression:</b> Developer / Junior Security Analyst → Application Security Analyst → AppSec Engineer → Security Architect.</li>
+    </ul>
+    <p class="mt-5 pt-4 border-t border-zinc-700 text-xs text-teal-200">Selected because it allows me to continue developing web applications while specialising in their protection.</p>
+   </article>
+   <article class="reveal d3 card-h bg-white dark:bg-zinc-900 rounded-2xl p-7 border border-zinc-100 dark:border-zinc-800">
+    <div class="ico mb-5"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></div>
+    <span class="text-accent text-sm font-bold">03 / SECURITY TESTING</span><h3 class="font-display font-bold text-2xl mt-3 mb-3">Penetration Tester</h3>
+    <p class="text-sm text-zinc-500 leading-relaxed mb-5">Conducts authorised, simulated attacks on applications, networks and systems to identify and demonstrate vulnerabilities.</p>
+    <ul class="text-sm space-y-2 text-zinc-600 dark:text-zinc-400">
+     <li><b class="text-zinc-800 dark:text-zinc-200">Responsibilities:</b> Define engagement scope, perform reconnaissance and testing, validate findings and produce reports with remediation recommendations.</li>
+     <li><b class="text-zinc-800 dark:text-zinc-200">Technical skills:</b> TCP/IP networking, Linux, web protocols, scripting (Python/Bash), Nmap, Burp Suite and exploitation frameworks.</li>
+     <li><b class="text-zinc-800 dark:text-zinc-200">Personal skills:</b> Persistence, creative problem-solving, strong professional ethics and precise technical writing.</li>
+     <li><b class="text-zinc-800 dark:text-zinc-200">Qualifications:</b> A qualification in computing or cybersecurity, supported by practical certifications such as CompTIA PenTest+, eJPT or OSCP.</li>
+     <li><b class="text-zinc-800 dark:text-zinc-200">Industries:</b> Security consultancies, banking, government, telecommunications and defence.</li>
+     <li><b class="text-zinc-800 dark:text-zinc-200">Progression:</b> Junior Pentester → Penetration Tester → Senior Tester / Red Team → Security Consultant.</li>
+    </ul>
+    <p class="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800 text-xs text-zinc-500">Security relevance: assesses network services and web applications from an attacker's perspective, strictly with written authorisation.</p>
+   </article>
+  </div>
+
+  <div class="mt-16 grid lg:grid-cols-2 gap-10 items-start">
+   <div><p class="text-xs uppercase tracking-widest text-accent font-bold mb-3">Why I selected this career</p><h3 class="font-display font-bold text-3xl mb-4">Web Application Security Specialist</h3>
+    <p class="text-zinc-500 leading-relaxed mb-4">I selected this pathway because it builds directly on my existing work. Developing a Laravel system with authentication, password reset, user roles and an administrative area demonstrated that many critical decisions in a web application are security decisions: who may sign in, what each role may access, and how the system records activity.</p>
+    <p class="text-zinc-500 leading-relaxed">A Web Developer builds these features, while a Penetration Tester tests them from the outside. A Web Application Security Specialist operates across both domains, which suits my aim of remaining close to the code while developing an attacker’s perspective.</p>
+   </div>
+   <div class="bg-white dark:bg-zinc-900 rounded-2xl p-7 border border-zinc-100 dark:border-zinc-800">
+    <h3 class="font-display font-bold text-xl mb-5">Where web development meets network security</h3>
+    <div class="space-y-4 text-sm">
+     <div class="flex gap-4 items-start"><div class="ico ico-sm"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div><div><b>Secure communication</b><p class="text-zinc-500 mt-1">HTTPS/TLS encrypts traffic between the browser and the server, ensuring that credentials and session cookies cannot be intercepted or altered in transit.</p></div></div>
+     <div class="flex gap-4 items-start"><div class="ico ico-sm"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="M21 2l-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></svg></div><div><b>Authentication &amp; authorisation</b><p class="text-zinc-500 mt-1">Strong password hashing, session regeneration, rate limiting and role-based access control determine who is granted access and what actions they may perform.</p></div></div>
+     <div class="flex gap-4 items-start"><div class="ico ico-sm"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div><div><b>Application &amp; API protection</b><p class="text-zinc-500 mt-1">Parameterised queries mitigate SQL injection, output encoding prevents cross-site scripting (XSS), and token-based authentication combined with rate limiting safeguards API endpoints.</p></div></div>
+     <div class="flex gap-4 items-start"><div class="ico ico-sm"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div><div><b>Data protection &amp; monitoring</b><p class="text-zinc-500 mt-1">Least-privilege database accounts, encryption of sensitive data and audit logging that brings suspicious activity to light.</p></div></div>
+    </div>
+   </div>
+  </div>
+
+  <div class="mt-16"><p class="text-xs uppercase tracking-widest text-accent font-bold mb-3">Future prospects</p><h3 class="font-display font-bold text-3xl mb-7">Trends that will shape this career</h3>
+   <div class="grid md:grid-cols-2 gap-6">
+    <article class="bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 rounded-2xl p-7"><span class="text-accent font-bold text-sm">DEVELOPMENT 01</span><h4 class="font-display font-bold text-xl mt-2 mb-3">AI-generated code and AI-powered attacks</h4><p class="text-sm text-zinc-500 leading-relaxed">An increasing share of code is produced with AI assistants, while attackers are also using AI to discover weaknesses more quickly. Security specialists will be required to review AI-generated code, detect insecure patterns and protect new AI features, such as chatbots, against prompt injection.</p><p class="text-sm mt-4"><b>Skills to develop:</b> secure code review, SAST/DAST tooling, the OWASP Top 10 for LLM Applications and validation of automated findings.</p></article>
+    <article class="bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 rounded-2xl p-7"><span class="text-accent font-bold text-sm">DEVELOPMENT 02</span><h4 class="font-display font-bold text-xl mt-2 mb-3">API-first, cloud and DevSecOps</h4><p class="text-sm text-zinc-500 leading-relaxed">Modern applications are composed of APIs and cloud services and are deployed frequently. Security must therefore be integrated into the development pipeline ("shift left"), with automated checks on every change and rigorous management of identities and secrets.</p><p class="text-sm mt-4"><b>Skills to develop:</b> the OWASP API Security Top 10, OAuth 2.0/JWT, cloud IAM fundamentals, CI/CD security scanning and secrets management.</p></article>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills" class="py-24">
+ <div class="max-w-6xl mx-auto px-6">
+  <div class="mb-12"><p class="reveal text-xs font-medium text-accent tracking-widest uppercase mb-3">Self-assessment</p><h2 class="reveal d1 font-display font-bold text-4xl md:text-5xl">My skills &amp; competency gaps</h2><p class="reveal d2 text-zinc-500 mt-4 max-w-3xl">A candid baseline assessment based on my coursework and the G-Halal Touch project. It will be updated as I progress through my development plan.</p></div>
+  <div class="grid md:grid-cols-2 gap-6 mb-10">
+   <div class="bg-zinc-50 dark:bg-zinc-900/60 rounded-2xl p-7"><h3 class="font-display font-bold text-xl mb-5">Existing technical skills</h3>
+    <div class="space-y-4">
+     <div><div class="flex justify-between text-sm mb-2"><b>HTML, CSS &amp; Blade templates</b><span class="text-zinc-500">Practical experience</span></div><div class="h-2 bg-zinc-200 dark:bg-zinc-800 rounded-full"><div class="h-2 bg-accent rounded-full w-[85%]"></div></div></div>
+     <div><div class="flex justify-between text-sm mb-2"><b>PHP &amp; Laravel</b><span class="text-zinc-500">Practical experience</span></div><div class="h-2 bg-zinc-200 dark:bg-zinc-800 rounded-full"><div class="h-2 bg-accent rounded-full w-2/3"></div></div></div>
+     <div><div class="flex justify-between text-sm mb-2"><b>MySQL / MariaDB</b><span class="text-zinc-500">Practical experience</span></div><div class="h-2 bg-zinc-200 dark:bg-zinc-800 rounded-full"><div class="h-2 bg-accent rounded-full w-[72%]"></div></div></div>
+     <div><div class="flex justify-between text-sm mb-2"><b>JavaScript</b><span class="text-zinc-500">Basic / developing</span></div><div class="h-2 bg-zinc-200 dark:bg-zinc-800 rounded-full"><div class="h-2 bg-accent rounded-full w-1/3"></div></div></div>
+    </div>
+   </div>
+   <div class="bg-zinc-900 dark:bg-zinc-800 text-white rounded-2xl p-7"><h3 class="font-display font-bold text-xl mb-5">Transferable skills</h3>
+    <div class="grid grid-cols-2 gap-4 text-sm">
+     <div class="tile rounded-xl p-4"><b>Problem-solving</b><p class="text-zinc-400 text-xs mt-1">Diagnosing and resolving routing, query and permission errors.</p></div>
+     <div class="tile rounded-xl p-4"><b>Critical thinking</b><p class="text-zinc-400 text-xs mt-1">Decomposing a system into roles, permissions and data flows.</p></div>
+     <div class="tile rounded-xl p-4"><b>Teamwork</b><p class="text-zinc-400 text-xs mt-1">Collaborating with peers on academic assignments.</p></div>
+     <div class="tile rounded-xl p-4"><b>Communication</b><p class="text-zinc-400 text-xs mt-1">Preparing user guides and explaining system features clearly.</p></div>
+     <div class="tile rounded-xl p-4"><b>Time management</b><p class="text-zinc-400 text-xs mt-1">Planning and prioritising coursework and project deadlines.</p></div>
+     <div class="tile rounded-xl p-4"><b>Learning agility</b><p class="text-zinc-400 text-xs mt-1">Independently learning Laravel 12 features from official documentation.</p></div>
+    </div>
+   </div>
+  </div>
+  <div class="overflow-x-auto rounded-2xl border border-zinc-200 dark:border-zinc-800">
+   <table class="w-full text-sm text-left min-w-[760px]">
+    <thead class="bg-zinc-100 dark:bg-zinc-900"><tr><th class="p-4">Career requirement</th><th class="p-4">My current capability</th><th class="p-4">Evidence I can provide</th><th class="p-4">Gap / improvement needed</th></tr></thead>
+    <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800">
+     <tr><td class="p-4 font-semibold">Web programming</td><td class="p-4">Developed a multi-role Laravel 12 web system with an administrative area.</td><td class="p-4">G-Halal Touch source code and system screenshots.</td><td class="p-4">Strengthen JavaScript proficiency, automated testing and overall code quality.</td></tr>
+     <tr><td class="p-4 font-semibold">Database knowledge</td><td class="p-4">Apply MySQL/MariaDB with Eloquent ORM to manage application data.</td><td class="p-4">Database migrations, Eloquent models and CRUD functionality.</td><td class="p-4">Apply least-privilege database accounts, permission management and backup practices.</td></tr>
+     <tr><td class="p-4 font-semibold">Networking</td><td class="p-4">Currently developing through CSA30203 coursework.</td><td class="p-4">Coursework, laboratory exercises and study notes.</td><td class="p-4">Strengthen understanding of TCP/IP, DNS, ports, TLS and HTTP.</td></tr>
+     <tr><td class="p-4 font-semibold">Secure coding</td><td class="p-4">Implemented login, throttled password reset, request validation and permission-based middleware.</td><td class="p-4">Authentication and access-control implementation.</td><td class="p-4">Develop in-depth knowledge of OWASP risks, including SQL injection, XSS and secure session handling.</td></tr>
+     <tr><td class="p-4 font-semibold">Security testing</td><td class="p-4">Limited practical experience to date.</td><td class="p-4">To be developed through authorised practice laboratories.</td><td class="p-4">Learn structured testing methodologies and produce vulnerability reports.</td></tr>
+     <tr><td class="p-4 font-semibold">API / cloud security</td><td class="p-4">Beginner level; practical exposure is still required.</td><td class="p-4">Planned API and cloud exercises.</td><td class="p-4">Learn API authentication, access control and cloud fundamentals.</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<!-- ============ PLAN ============ -->
+<section id="plan" class="py-24 bg-zinc-50 dark:bg-zinc-900/40">
+ <div class="max-w-6xl mx-auto px-6">
+  <div class="mb-12"><p class="reveal text-xs font-medium text-accent tracking-widest uppercase mb-3">Personal development plan</p><h2 class="reveal d1 font-display font-bold text-4xl md:text-5xl">My next six months</h2><p class="reveal d2 text-zinc-500 mt-4 max-w-3xl">The plan progresses from fundamentals to practical security work, using my own Laravel project as the practice environment. Timelines will be adjusted to accommodate my semester workload.</p></div>
+  <div class="space-y-5">
+   <article class="reveal bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 rounded-2xl p-6 md:p-7 grid md:grid-cols-[130px_1fr_1fr] gap-5"><div><p class="text-accent font-bold text-sm">MONTH 1</p><p class="font-display font-bold text-xl">Security basics</p></div><div><b class="text-sm">Action</b><p class="text-sm text-zinc-500 mt-2">Review TCP/IP, DNS, HTTP/HTTPS and TLS, and capture and analyse my own site's traffic using browser developer tools and Wireshark.</p></div><div><b class="text-sm">Expected evidence</b><p class="text-sm text-zinc-500 mt-2">Study notes and annotated captures of an HTTP request/response cycle and a TLS handshake.</p></div></article>
+   <article class="reveal bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 rounded-2xl p-6 md:p-7 grid md:grid-cols-[130px_1fr_1fr] gap-5"><div><p class="text-accent font-bold text-sm">MONTH 2</p><p class="font-display font-bold text-xl">OWASP risks</p></div><div><b class="text-sm">Action</b><p class="text-sm text-zinc-500 mt-2">Study each OWASP Top 10 risk and complete the corresponding PortSwigger Web Security Academy labs (SQL injection, XSS and access control).</p></div><div><b class="text-sm">Expected evidence</b><p class="text-sm text-zinc-500 mt-2">PortSwigger progress records and a one-page summary for each risk.</p></div></article>
+   <article class="reveal bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 rounded-2xl p-6 md:p-7 grid md:grid-cols-[130px_1fr_1fr] gap-5"><div><p class="text-accent font-bold text-sm">MONTH 3</p><p class="font-display font-bold text-xl">Secure coding</p></div><div><b class="text-sm">Action</b><p class="text-sm text-zinc-500 mt-2">Audit G-Halal Touch against the OWASP ASVS checklist, covering security headers, CSP, cookie flags, file-upload validation and route-level authorisation.</p></div><div><b class="text-sm">Expected evidence</b><p class="text-sm text-zinc-500 mt-2">Checklist results and before-and-after code for each remediation.</p></div></article>
+   <article class="reveal bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 rounded-2xl p-6 md:p-7 grid md:grid-cols-[130px_1fr_1fr] gap-5"><div><p class="text-accent font-bold text-sm">MONTH 4</p><p class="font-display font-bold text-xl">Security testing</p></div><div><b class="text-sm">Action</b><p class="text-sm text-zinc-500 mt-2">Learn Burp Suite and OWASP ZAP, and test both my own application on localhost and a deliberately vulnerable application (OWASP Juice Shop).</p></div><div><b class="text-sm">Expected evidence</b><p class="text-sm text-zinc-500 mt-2">A concise vulnerability report detailing severity, evidence and remediation recommendations.</p></div></article>
+   <article class="reveal bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 rounded-2xl p-6 md:p-7 grid md:grid-cols-[130px_1fr_1fr] gap-5"><div><p class="text-accent font-bold text-sm">MONTH 5</p><p class="font-display font-bold text-xl">API &amp; cloud</p></div><div><b class="text-sm">Action</b><p class="text-sm text-zinc-500 mt-2">Develop a small Laravel API with token authentication, rate limiting and access control, and study introductory cloud security concepts.</p></div><div><b class="text-sm">Expected evidence</b><p class="text-sm text-zinc-500 mt-2">A secured API practice project and cloud security study notes.</p></div></article>
+   <article class="reveal bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 rounded-2xl p-6 md:p-7 grid md:grid-cols-[130px_1fr_1fr] gap-5"><div><p class="text-accent font-bold text-sm">MONTH 6</p><p class="font-display font-bold text-xl">Portfolio &amp; career</p></div><div><b class="text-sm">Action</b><p class="text-sm text-zinc-500 mt-2">Prepare for ISC2 Certified in Cybersecurity, update my CV and LinkedIn profile, and benchmark my skills against current Malaysian job advertisements.</p></div><div><b class="text-sm">Expected evidence</b><p class="text-sm text-zinc-500 mt-2">Examination booking or result, an updated CV and a job-requirements comparison table.</p></div></article>
+  </div>
+  <div class="mt-10 panel-ind rounded-2xl p-7 md:p-9 text-white">
+   <p class="text-xs uppercase tracking-widest text-teal-200 font-bold mb-3">Courses and learning resources</p><h3 class="font-display font-bold text-2xl mb-5">Training I plan to take</h3>
+   <div class="grid md:grid-cols-3 gap-5 text-sm">
+    <div><b>PortSwigger Web Security Academy</b><p class="text-zinc-400 mt-2">Free, hands-on laboratories covering SQL injection, XSS, authentication and API attacks.</p><a class="text-violet-200 hover:text-white inline-block mt-3" href="https://portswigger.net/web-security" target="_blank" rel="noopener">Visit resource ↗</a></div>
+    <div><b>ISC2 Certified in Cybersecurity (CC)</b><p class="text-zinc-400 mt-2">An entry-level certification covering security principles, network security and access control.</p><a class="text-violet-200 hover:text-white inline-block mt-3" href="https://www.isc2.org/certifications/cc" target="_blank" rel="noopener">Certification details ↗</a></div>
+    <div><b>Cisco Networking Academy</b><p class="text-zinc-400 mt-2">Structured networking and cybersecurity courses to strengthen my networking fundamentals.</p><a class="text-violet-200 hover:text-white inline-block mt-3" href="https://www.netacad.com/" target="_blank" rel="noopener">Visit resource ↗</a></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ EVIDENCE ============ -->
+<section id="evidence" class="py-24">
+ <div class="max-w-6xl mx-auto px-6">
+  <div class="mb-12"><p class="reveal text-xs font-medium text-accent tracking-widest uppercase mb-3">Supporting evidence &amp; references</p><h2 class="reveal d1 font-display font-bold text-4xl md:text-5xl">Proof of learning and experience</h2></div>
+  <div class="grid md:grid-cols-2 gap-6">
+
+   <!-- EVIDENCE 01 -->
+   <article class="reveal card-h ev-card rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden">
+    <div class="grid grid-cols-2 gap-2 bg-zinc-100 dark:bg-zinc-900 p-2">
+     <div class="shot rounded-lg" data-shot><img src="images/ghalal-home.webp" style="object-position:0% 50%" alt="G-Halal Touch home page hero with consumer checklist" onclick="openImageModal(this)"><div class="empty">Add screenshot:<br>images/ghalal-home.webp</div></div>
+     <div class="shot rounded-lg" data-shot><img src="images/ghalal-dashboard.png" alt="G-Halal Touch home page with featured learning resources" onclick="openImageModal(this)"><div class="empty">Add screenshot:<br>images/ghalal-dashboard.png</div></div>
+    </div>
+    <div class="p-6">
+     <h3 class="font-display font-bold text-xl">G-Halal Touch: Laravel 12 web system</h3>
+     <p class="text-sm text-zinc-500 mt-2">A halal-awareness platform built with Laravel 12, PHP and MySQL, shown here through its home page and featured learning resources. It is secured with permission-based middleware, rate-limited password resets, activity logging and CSRF protection.</p>
+     <p class="text-xs text-accent mt-3 font-semibold">Evidence: Home page and featured learning resources</p>
+
+    </div>
+   </article>
+
+   <!-- EVIDENCE 02 -->
+   <article class="reveal card-h ev-card rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden">
+    <div class="grid grid-cols-3 gap-2 bg-zinc-100 dark:bg-zinc-900 p-2">
+     <div class="shot rounded-lg" data-shot><img src="images/security-nutritrack.webp" style="object-position:50% 30%" alt="NutriTrack mobile app poster" onclick="openImageModal(this)"><div class="empty">Add screenshot:<br>images/security-nutritrack.webp</div></div>
+     <div class="shot rounded-lg" data-shot><img src="images/security-sportverse.webp" alt="SportVerse web application shop page" onclick="openImageModal(this)"><div class="empty">Add screenshot:<br>images/security-sportverse.webp</div></div>
+     <div class="shot rounded-lg" data-shot><img src="images/security-app.png" alt="Sports court booking mobile app: login, booking, schedule, confirmation with QR code and admin dashboard" onclick="openImageModal(this)"><div class="empty">Add screenshot:<br>images/security-app.png</div></div>
+    </div>
+    <div class="p-6">
+     <h3 class="font-display font-bold text-xl">Web and mobile application projects</h3>
+     <ul class="text-sm text-zinc-500 mt-2 space-y-1 list-disc pl-5">
+      <li><b>NutriTrack:</b> a nutrition app concept for meal planning, nutrient tracking and health goals.</li>
+      <li><b>SportVerse:</b> a sports e-commerce site with a shop, wishlist, cart and user login.</li>
+      <li><b>Sports court booking app:</b> a mobile app with sign-in, online payment, QR check-in and an admin dashboard.</li>
+     </ul>
+     <p class="text-sm text-zinc-500 mt-3">Each involves features that must be protected: authentication, admin access and payments.</p>
+     <p class="text-sm text-zinc-500 mt-3">Live project: <a href="https://acap.univ.work/SportVerse-CI4/" target="_blank" rel="noopener" class="text-accent underline">SportVerse</a></p>
+     <p class="text-xs text-accent mt-3 font-semibold">Evidence: Project screenshots and live SportVerse link</p>
+
+    </div>
+   </article>
+
+   <!-- EVIDENCE 03 -->
+   <article class="reveal card-h ev-card rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden">
+    <div class="grid grid-cols-3 gap-2 bg-zinc-100 dark:bg-zinc-900 p-2">
+     <div class="shot rounded-lg" data-shot><img src="images/academic-1.webp" style="object-position:50% 55%" alt="Badminton rackets and shuttlecocks on court" onclick="openImageModal(this)"><div class="empty">Add coursework / lab screenshot:<br>images/academic-1.webp</div></div>
+     <div class="shot rounded-lg" data-shot><img src="images/academic-3.webp" style="object-position:50% 85%" alt="Group photo with friends" onclick="openImageModal(this)"><div class="empty">Add coursework / project screenshot:<br>images/academic-3.webp</div></div>
+     <div class="shot rounded-lg" data-shot><img src="images/academic-2.png" style="object-position:50% 25%" alt="Dean's Award certificate, Semester II Session 2024/2025, UniSZA" onclick="openImageModal(this)"><div class="empty">Add certificate:<br>images/academic-2.png</div></div>
+    </div>
+    <div class="p-6">
+     <h3 class="font-display font-bold text-xl">Academic achievement and student life</h3>
+     <p class="text-sm text-zinc-500 mt-2">Recipient of the Dean's Award (Anugerah Dekan) for Semester II, Session 2024/2025. Outside class, I take part in badminton tournaments and value time with friends, keeping a balanced student life.</p>
+     <p class="text-xs text-accent mt-3 font-semibold">Evidence: Dean's Award certificate, badminton and group photos</p>
+
+    </div>
+   </article>
+
+   <!-- EVIDENCE 04 -->
+   <article class="reveal card-h ev-card rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden">
+    <div class="grid grid-cols-2 gap-2 bg-zinc-100 dark:bg-zinc-900 p-2">
+     <div class="shot rounded-lg" data-shot><img src="images/job-1.png" style="object-position:0% 0%" alt="Indeed job advert: PHP Laravel Developer at Radii Global Sdn Bhd" onclick="openImageModal(this)"><div class="empty">Add job advert screenshot:<br>images/job-1.png</div></div>
+     <div class="shot rounded-lg" data-shot><img src="images/job-2.png" style="object-position:50% 0%" alt="Radii Global Sdn Bhd company website" onclick="openImageModal(this)"><div class="empty">Add job advert screenshot:<br>images/job-2.png</div></div>
+    </div>
+    <div class="p-6">
+     <h3 class="font-display font-bold text-xl">Industry and job-market evidence</h3>
+     <p class="text-sm text-zinc-500 mt-2">An Indeed advert for a PHP Laravel Developer at Radii Global Sdn Bhd, an AI and cybersecurity solutions company. My PHP, Laravel and MySQL skills match its requirements; JavaScript and industry experience are gaps to close. Source: <a href="https://radiiglobal.my/" target="_blank" rel="noopener" class="text-accent underline">Radii Global Sdn Bhd</a>.</p>
+     <p class="text-xs text-accent mt-3 font-semibold">Evidence: Job advertisement and company website</p>
+
+    </div>
+   </article>
+  </div>
+
+  <div class="mt-16"><p class="text-xs uppercase tracking-widest text-accent font-bold mb-3">Professional references</p><h3 class="font-display font-bold text-3xl mb-6">Resources used for career research</h3>
+   <div class="space-y-3 text-sm">
+    <a href="https://owasp.org/Top10/" target="_blank" rel="noopener" class="block p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:border-accent"><b>OWASP Top 10</b><span class="block text-zinc-500 mt-1">My main secure coding reference for risks such as access control, injection and XSS in my Laravel projects.</span></a>
+    <a href="https://cheatsheetseries.owasp.org/cheatsheets/Laravel_Cheat_Sheet.html" target="_blank" rel="noopener" class="block p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:border-accent"><b>OWASP Laravel Cheat Sheet</b><span class="block text-zinc-500 mt-1">Laravel-specific guidance on CSRF, mass assignment, SQL injection and XSS, relevant to my Laravel projects.</span></a>
+    <a href="https://owasp.org/www-project-api-security/" target="_blank" rel="noopener" class="block p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:border-accent"><b>OWASP API Security Project</b><span class="block text-zinc-500 mt-1">The most significant API-specific security risks and their recommended mitigations.</span></a>
+    <a href="https://laravel.com/docs/12.x/authorization" target="_blank" rel="noopener" class="block p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:border-accent"><b>Laravel 12 Documentation: Authorization</b><span class="block text-zinc-500 mt-1">Official guidance on gates, policies and access control in Laravel applications.</span></a>
+    <a href="https://portswigger.net/web-security" target="_blank" rel="noopener" class="block p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:border-accent"><b>PortSwigger Web Security Academy</b><span class="block text-zinc-500 mt-1">Free learning materials and interactive web security laboratories.</span></a>
+    <a href="https://www.isc2.org/certifications/cc" target="_blank" rel="noopener" class="block p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:border-accent"><b>ISC2 Certified in Cybersecurity</b><span class="block text-zinc-500 mt-1">Official information on the entry-level cybersecurity certification.</span></a>
+    <a href="https://www.jobstreet.com.my/" target="_blank" rel="noopener" class="block p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:border-accent"><b>JobStreet Malaysia</b><span class="block text-zinc-500 mt-1">Current Malaysian job advertisements used as industry evidence.</span></a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ REFLECTION ============ -->
+<section id="reflection" class="py-24 bg-zinc-50 dark:bg-zinc-900/40">
+ <div class="max-w-4xl mx-auto px-6">
+  <p class="reveal text-xs font-medium text-accent tracking-widest uppercase mb-3">Personal reflection</p>
+  <h2 class="reveal d1 font-display font-bold text-4xl md:text-5xl mb-8">What this career exploration taught me</h2>
+  <div class="reveal d2 grad-border rounded-3xl p-7 md:p-10">
+   <div class="space-y-6 text-zinc-600 dark:text-zinc-300 leading-relaxed">
+    <p>Before this assignment, I regarded security as something added at the end of a project, such as a login page or HTTPS. Exploring three career pathways changed that perspective. Web development, penetration testing and application security address the same system from different angles, and the security of a web application depends on decisions made from the very first line of code.</p>
+    <p>Reviewing G-Halal Touch through a security lens proved valuable. Some protections, such as permission middleware, rate-limited password resets and activity logging, were implemented because the system required them. Others, such as CSRF tokens and output escaping, were provided by Laravel's defaults and were not yet fully understood. Understanding why a control works is as important as knowing that it exists.</p>
+    <p>My most significant competency gap is practical security testing. I can develop features securely by following framework conventions, but I have not yet assessed an application from an attacker’s perspective or written a vulnerability report. I also need a stronger grasp of network-level concepts such as TLS and HTTP headers, which CSA30203 is helping me to develop.</p>
+    <p>My first committed action is to complete the PortSwigger Web Security Academy labs on SQL injection, XSS and access control. I will then apply this knowledge to audit my own project on localhost, documenting every finding and remediation as evidence.</p>
+    <p>This exploration has shown me that my intended career is not a choice between building and protecting. A Web Application Security Specialist does both, and that is the professional I aim to become.</p>
+   </div>
+   <div class="mt-8 pt-6 border-t border-zinc-100 dark:border-zinc-800"><p class="text-xs text-zinc-500 uppercase tracking-widest mb-2">My commitment</p><p class="font-display text-xl font-bold">Code with intent. Test like an attacker. Protect every user.</p></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="site-foot">
+ <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+  <p class="text-sm text-zinc-400">© <span id="yr"></span> Muhammad Ashraf bin Shaari. All rights reserved.</p>
+  <p class="text-xs text-zinc-500">CSA30203 · Special Topics in Computer Network Security</p>
+ </div>
+</footer>
+
+<!-- Image preview popup -->
+<div id="imageModal" class="fixed inset-0 z-[9999] hidden items-center justify-center bg-black/90 p-4" onclick="closeImageModal()">
+  <button onclick="closeImageModal()" class="absolute top-5 right-6 text-white text-4xl hover:text-accent" aria-label="Close image preview">&times;</button>
+  <img id="modalImage" src="" alt="Evidence preview" class="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl" onclick="event.stopPropagation()">
+</div>
+
+<script>
+// Gradient scroll progress bar at the top of the page
+window.addEventListener('scroll',()=>{const d=document.documentElement;document.getElementById('progress').style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%';},{passive:true});
+
+// Show a dashed placeholder box for any evidence image that has not been added yet
+document.querySelectorAll('[data-shot] img').forEach(img => {
+  const mark = () => img.closest('[data-shot]').classList.add('missing');
+  if (img.complete && img.naturalWidth === 0) mark();
+  img.addEventListener('error', mark);
+});
+
+function app() {
+ return {
+  dark: false, mm: false, sc: false, s: 'home',
+  links: [
+   {id:'home',label:'Home'},{id:'career',label:'Career'},{id:'skills',label:'Skills'},
+   {id:'plan',label:'Plan'},{id:'evidence',label:'Evidence'},{id:'reflection',label:'Reflection'}
+  ],
+  init() {
+   this.dark = localStorage.getItem('theme') === 'dark' ||
+    (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+   this.$watch('dark', v => localStorage.setItem('theme', v ? 'dark' : 'light'));
+   window.addEventListener('scroll', () => { this.sc = window.scrollY > 20; this.updateSection(); }, { passive: true });
+   const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+   }, { threshold: 0.08, rootMargin: '0px 0px -35px 0px' });
+   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+   document.getElementById('yr').textContent = new Date().getFullYear();
+   this.updateSection();
+  },
+  updateSection() {
+   let current = 'home';
+   for (const l of this.links) {
+    const el = document.getElementById(l.id);
+    if (el && window.scrollY >= el.offsetTop - 150) current = l.id;
+   }
+   this.s = current;
+  }
+ }
+}
+
+function openImageModal(image) {
+ const modal = document.getElementById('imageModal');
+ const modalImage = document.getElementById('modalImage');
+ modalImage.src = image.src; modalImage.alt = image.alt;
+ modal.classList.remove('hidden'); modal.classList.add('flex');
+}
+function closeImageModal() {
+ const modal = document.getElementById('imageModal');
+ modal.classList.add('hidden'); modal.classList.remove('flex');
+}
+</script>
+</body>
+</html>
