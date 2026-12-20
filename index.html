@@ -1181,11 +1181,11 @@ function closeImageModal() {
 
  // section titles: letters scramble briefly before settling (colour unchanged)
  const chars = '!<>-_\\/[]{}=+*^?#$%&01';
- const scramble = el => { const final = el.textContent; let f = 0; const total = 18;
+ const scramble = el => { const final = el.textContent; let f = 0; const total = 26;
    (function step(){ el.textContent = final.split('').map((c, i) => (c === ' ' || f / total > i / final.length) ? c : chars[Math.floor(Math.random() * chars.length)]).join('');
-     if (++f <= total) setTimeout(step, 40); else el.textContent = final; })(); };
+     if (++f <= total) setTimeout(step, 50); else el.textContent = final; })(); };
  if (!reduce) { const sio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; sio.unobserve(e.target);
-     e.target.querySelectorAll('.w').forEach((w, i) => setTimeout(() => scramble(w), 150 + i * 70)); }), { threshold: .5 });
+     e.target.querySelectorAll('.w').forEach((w, i) => setTimeout(() => scramble(w), 900 + i * 110)); }), { threshold: .5 });
    document.querySelectorAll('h2.split').forEach(h => sio.observe(h)); }
 
  // terminal in About types a few lines once it is visible
