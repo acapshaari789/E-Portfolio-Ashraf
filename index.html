@@ -44,7 +44,7 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:#14D4C0;border-radius:99px}
 
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .6s cubic-bezier(.4,0,.2,1),transform .6s cubic-bezier(.4,0,.2,1)}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .6s cubic-bezier(.4,0,.2,1),transform .6s cubic-bezier(.4,0,.2,1)}
 .reveal.in{opacity:1;transform:none}
 .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
 
@@ -220,10 +220,112 @@ section > div > .mb-12 > h2::after{content:'';position:absolute;left:0;bottom:0;
 .grad-text{background:none!important;-webkit-text-fill-color:currentColor!important;color:#12BFAE!important;animation:none!important}
 .dark .grad-text{color:#5EEAD4!important}
 :is(.panel-ind,.chosen,#home div.bg-zinc-900,#skills div.bg-zinc-900) :is(h2,h3,h4){color:#fff!important;-webkit-text-fill-color:#fff!important}
+/* ===== Motion pack: richer animation (headings keep their static colours) ===== */
+/* page loader */
+#loader{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 40%,#26236B,#0C0B24 70%);transition:opacity .6s ease,visibility .6s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .ring{width:74px;height:74px;border-radius:50%;background:conic-gradient(from 0deg,var(--t1),#6366F1,var(--t2),transparent 75%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));animation:spin 1s linear infinite}
+#loader .logo{font-family:'PT Sans',sans-serif;font-weight:700;font-size:1.6rem;letter-spacing:.04em;color:#fff;animation:pulseTxt 1.2s ease-in-out infinite}
+#loader .logo span{color:#5EEAD4}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulseTxt{0%,100%{opacity:.55}50%{opacity:1}}
+/* hero: drifting aurora blobs, network canvas, floating icons, sparkles */
+#home > div.absolute.rounded-full{animation:drift 16s ease-in-out infinite alternate}
+#home > div.absolute.rounded-full:nth-child(2){animation-duration:19s;animation-delay:-4s}
+#home > div.absolute.rounded-full:nth-child(3){animation-duration:22s;animation-delay:-8s}
+#home > div.absolute.rounded-full:nth-child(4){animation-duration:25s;animation-delay:-2s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.15)}100%{transform:translate(-30px,25px) scale(.95)}}
+#net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.95}
+.dark #net{opacity:1}
+.float-ico{position:absolute;pointer-events:none;z-index:1;width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#4F46E5;
+  background:linear-gradient(135deg,rgba(20,212,192,.16),rgba(139,92,246,.16));border:1px solid rgba(139,92,246,.25);backdrop-filter:blur(6px);box-shadow:0 12px 30px -16px rgba(99,102,241,.6);animation:bob 6s ease-in-out infinite}
+.dark .float-ico{color:#A5B4FC}
+.float-ico svg{width:24px;height:24px}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(6deg)}}
+.spark{position:absolute;pointer-events:none;color:var(--t1);font-size:18px;animation:twinkle 3s ease-in-out infinite}
+.spark.v{color:var(--t2)}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.6) rotate(0)}50%{opacity:.9;transform:scale(1.15) rotate(90deg)}}
+/* course badge: light sweep */
+.hero-pill{position:relative;overflow:hidden}
+.hero-pill::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:sweep 4.5s ease-in-out infinite}
+@keyframes sweep{0%,60%{left:-60%}100%{left:140%}}
+/* reveal variants */
+.reveal.zoom:not(.in){transform:scale(.92)}
+.reveal.from-l:not(.in){transform:translateX(-46px)}
+.reveal.from-r:not(.in){transform:translateX(46px)}
+#plan article.reveal:not(.in){transform:translateX(-46px)}
+/* section heading underline grows in */
+section > div > .mb-12 > h2.reveal::after{width:0;transition:width 1s cubic-bezier(.22,1,.36,1) .35s}
+section > div > .mb-12 > h2.reveal.in::after{width:64px}
+/* skill bars fill up with a moving sheen */
+.h-2{position:relative;overflow:hidden}
+.h-2 > .bg-accent{position:relative;overflow:hidden;transform:scaleX(0);transform-origin:left;transition:transform 1.6s cubic-bezier(.22,1,.36,1)}
+.h-2 > .bg-accent.fill{transform:scaleX(1)}
+.h-2 > .bg-accent::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-100%);animation:barSheen 2.6s ease-in-out infinite 1.6s}
+@keyframes barSheen{to{transform:translateX(100%)}}
+/* profile photo: flowing gradient border */
+.photo-frame{background-size:100% 100%,300% 300%!important;animation:borderFlow 6s ease-in-out infinite alternate}
+@keyframes borderFlow{from{background-position:0 0,0% 50%}to{background-position:0 0,100% 50%}}
+/* cards: 3D tilt and a mouse-following spotlight */
+.card-h,.tile{position:relative;transform-style:preserve-3d;will-change:transform}
+.spot{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;z-index:2;
+  background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(20,212,192,.16),rgba(139,92,246,.08) 40%,transparent 70%)}
+:is(.card-h,.tile):hover > .spot{opacity:1}
+/* icon tiles wiggle on card hover */
+.card-h:hover .ico{animation:wiggle .6s ease}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg) scale(1.08)}75%{transform:rotate(8deg) scale(1.08)}}
+/* button click ripple */
+.rip{position:absolute;border-radius:50%;transform:scale(0);background:rgba(255,255,255,.5);animation:ripple .65s ease-out forwards;pointer-events:none}
+.btn-ghost .rip{background:rgba(20,212,192,.35)}
+@keyframes ripple{to{transform:scale(4);opacity:0}}
+/* cursor glow (desktop only) */
+#glow{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;z-index:1;opacity:0;transition:opacity .4s;
+  background:radial-gradient(circle,rgba(20,212,192,.13),rgba(139,92,246,.07) 45%,transparent 70%)}
+/* back-to-top with progress ring */
+#toTop{position:fixed;right:22px;bottom:22px;z-index:55;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.85);backdrop-filter:blur(8px);box-shadow:0 12px 28px -14px rgba(30,27,75,.6);color:#4F46E5;
+  opacity:0;transform:translateY(20px) scale(.8);transition:opacity .35s,transform .35s;pointer-events:none}
+#toTop.show{opacity:1;transform:none;pointer-events:auto}
+#toTop:hover{transform:translateY(-4px)}
+.dark #toTop{background:rgba(23,21,58,.9);color:#A5B4FC}
+#toTop svg.ring{position:absolute;inset:0;transform:rotate(-90deg)}
+#toTop svg.ring circle{fill:none;stroke-width:3}
+#toTop .arrow{width:20px;height:20px;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(2px)}50%{transform:translateY(-3px)}}
+/* footer: travelling gradient line */
+.site-foot{position:relative}
+.site-foot::before{content:'';position:absolute;top:-2px;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--t3),var(--t1),var(--t2),var(--t1),var(--t3));background-size:200% 100%;animation:lineMove 5s linear infinite}
+@keyframes lineMove{to{background-position:-200% 0}}
+/* logo: FOLIO. shimmers gently */
+header nav > a .text-accent{display:inline-block;transition:transform .3s}
+header nav > a:hover .text-accent{transform:translateY(-2px) rotate(-3deg)}
+/* image preview opens with a zoom */
+#imageModal.flex{animation:fadeBg .25s ease}
+#imageModal.flex img{animation:zoomIn .35s cubic-bezier(.22,1,.36,1)}
+@keyframes fadeBg{from{opacity:0}}
+@keyframes zoomIn{from{transform:scale(.85);opacity:0}}
+/* reference links slide their arrow continuously on hover */
+#evidence a.block:hover::after{animation:arrowGo .8s ease-in-out infinite}
+@keyframes arrowGo{0%,100%{transform:translate(0,-50%)}50%{transform:translate(5px,-65%)}}
+/* respect reduced-motion settings */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important}
+  #loader{display:none}
+  .h-2 > .bg-accent{transform:none}
+  #net,#glow,.float-ico,.spark{display:none}
+}
 </style>
 </head>
 
 <body class="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased">
+<!-- page loader -->
+<div id="loader" aria-hidden="true"><div class="ring"></div><div class="logo">ASH<span>FOLIO.</span></div></div>
+<div id="glow" aria-hidden="true"></div>
+<a href="#home" id="toTop" aria-label="Back to top">
+  <svg class="ring" viewBox="0 0 52 52"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#14D4C0"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs>
+    <circle cx="26" cy="26" r="23" stroke="rgba(139,92,246,.15)"/><circle id="ringBar" cx="26" cy="26" r="23" stroke="url(#rg)" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="144.5"/></svg>
+  <svg class="arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</a>
 <div id="progress" aria-hidden="true"></div>
 <header class="fixed inset-x-0 top-0 z-50 transition-all duration-300"
   :class="sc?'glass-head':''">
@@ -258,6 +360,17 @@ section > div > .mb-12 > h2::after{content:'';position:absolute;left:0;bottom:0;
 <main>
 <!-- ============ HOME ============ -->
 <section id="home" class="relative min-h-screen flex items-center pt-16 overflow-hidden">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="hidden md:block" aria-hidden="true">
+    <div class="float-ico" style="top:16%;left:47%;animation-delay:-1s"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+    <div class="float-ico" style="bottom:14%;left:44%;animation-delay:-3s;animation-duration:7s"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
+    <div class="float-ico" style="top:12%;right:4%;animation-delay:-2s;animation-duration:8s"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+    <div class="float-ico" style="bottom:10%;right:6%;animation-delay:-4s;animation-duration:6.5s"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M17 6l3 3M14 9l2 2"/></svg></div>
+    <span class="spark" style="top:22%;left:8%">✦</span>
+    <span class="spark v" style="top:70%;left:36%;animation-delay:-1.2s">✦</span>
+    <span class="spark" style="top:30%;right:28%;animation-delay:-2s;font-size:14px">✦</span>
+    <span class="spark v" style="bottom:22%;right:30%;animation-delay:-.6s;font-size:22px">✦</span>
+  </div>
   <div class="absolute bottom-0 right-1/3 w-80 h-80 bg-indigo-300/10 rounded-full blur-3xl pointer-events-none"></div>
   <div class="absolute top-1/4 right-0 w-96 h-96 bg-accent/10 rounded-full blur-3xl pointer-events-none"></div>
   <div class="absolute -top-10 left-1/3 w-72 h-72 bg-violet-400/15 rounded-full blur-3xl pointer-events-none"></div>
@@ -646,6 +759,107 @@ function closeImageModal() {
  const modal = document.getElementById('imageModal');
  modal.classList.add('hidden'); modal.classList.remove('flex');
 }
+
+// ===== Motion pack =====
+(function(){
+ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const fine = matchMedia('(pointer: fine)').matches;
+
+ // loader: hide once the page has loaded (never longer than 2.5s)
+ const loader = document.getElementById('loader');
+ const hide = () => loader && loader.classList.add('done');
+ window.addEventListener('load', () => setTimeout(hide, 450));
+ setTimeout(hide, 2500);
+
+ // extra reveal styles, picked up by the page's reveal observer
+ document.querySelectorAll('#about .reveal.md\\:col-span-1').forEach(e => e.classList.add('from-l'));
+ document.querySelectorAll('#about .reveal.md\\:col-span-2').forEach(e => e.classList.add('from-r'));
+ document.querySelectorAll('#evidence .ev-card, #career article').forEach(e => e.classList.add('zoom'));
+ // stagger groups so they arrive one after another
+ const stagger = (sel, step) => document.querySelectorAll(sel).forEach((el, i) => {
+   el.style.transitionDelay = (i * step) + 'ms';
+   el.addEventListener('transitionend', () => { el.style.transitionDelay = ''; }, { once: true });
+ });
+ stagger('#plan article.reveal', 110);
+ stagger('#evidence a.block.reveal', 70);
+
+ // one observer for counters and skill bars
+ const io = new IntersectionObserver(entries => entries.forEach(e => {
+   if (!e.isIntersecting) return;
+   const el = e.target; io.unobserve(el);
+   if (el.dataset.count) {
+     const end = +el.dataset.count, t0 = performance.now(), dur = 1400;
+     const tick = now => { const p = Math.min((now - t0) / dur, 1), v = Math.round(end * (1 - Math.pow(1 - p, 3)));
+       el.textContent = String(v).padStart(2, '0'); if (p < 1) requestAnimationFrame(tick); };
+     reduce ? (el.textContent = String(end).padStart(2, '0')) : requestAnimationFrame(tick);
+   } else el.classList.add('fill');
+ }), { threshold: .4 });
+ document.querySelectorAll('#home .grid-cols-3 p.font-display').forEach(p => { p.dataset.count = parseInt(p.textContent, 10); p.textContent = '00'; io.observe(p); });
+ document.querySelectorAll('.h-2 > .bg-accent').forEach(b => io.observe(b));
+
+ // back-to-top button with a scroll-progress ring
+ const top = document.getElementById('toTop'), bar = document.getElementById('ringBar'), C = 144.5;
+ const onScroll = () => { const d = document.documentElement, p = d.scrollTop / (d.scrollHeight - d.clientHeight || 1);
+   bar.style.strokeDashoffset = C * (1 - p); top.classList.toggle('show', d.scrollTop > 500); };
+ window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+ // button ripple
+ document.querySelectorAll('a.btn-ind, a.btn-ghost, a.btn-grad, .project-link').forEach(b => {
+   b.style.position = 'relative'; b.style.overflow = 'hidden';
+   b.addEventListener('click', ev => { const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height), x = document.createElement('span');
+     x.className = 'rip'; x.style.cssText = `width:${s}px;height:${s}px;left:${ev.clientX - r.left - s/2}px;top:${ev.clientY - r.top - s/2}px`;
+     b.appendChild(x); setTimeout(() => x.remove(), 700); });
+ });
+
+ if (reduce) return;
+
+ // card spotlight and gentle 3D tilt
+ document.querySelectorAll('.card-h, .tile').forEach(card => {
+   const s = document.createElement('span'); s.className = 'spot'; card.appendChild(s);
+   if (!fine) return;
+   card.addEventListener('mousemove', ev => { const r = card.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
+     card.style.setProperty('--mx', x + 'px'); card.style.setProperty('--my', y + 'px');
+     const rx = (y / r.height - .5) * -5, ry = (x / r.width - .5) * 5;
+     card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`; });
+   card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+ });
+
+ // cursor glow
+ const glow = document.getElementById('glow');
+ if (fine) { let gx = 0, gy = 0, cx = 0, cy = 0;
+   window.addEventListener('mousemove', e => { gx = e.clientX; gy = e.clientY; glow.style.opacity = 1; }, { passive: true });
+   document.addEventListener('mouseleave', () => glow.style.opacity = 0);
+   (function loop(){ cx += (gx - cx) * .12; cy += (gy - cy) * .12; glow.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); })(); }
+
+ // hero network: drifting nodes joined by lines (a nod to computer networks)
+ const cv = document.getElementById('net'); if (!cv) return;
+ const ctx = cv.getContext('2d'); let W, H, pts = [], mouse = { x: -999, y: -999 };
+ const size = () => { const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+   W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+   const n = Math.round(Math.min(70, W * H / 16000));
+   pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: Math.random() * 2.2 + 1.2 })); };
+ size(); window.addEventListener('resize', size);
+ cv.parentElement.addEventListener('mousemove', e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+ cv.parentElement.addEventListener('mouseleave', () => { mouse.x = mouse.y = -999; });
+ let visible = true; new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(cv);
+ (function draw(){
+   requestAnimationFrame(draw); if (!visible) return;
+   ctx.clearRect(0, 0, W, H);
+   const dark = document.documentElement.classList.contains('dark');
+   for (const p of pts) {
+     p.x += p.vx; p.y += p.vy;
+     if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
+     const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
+     if (d < 120) { p.x += dx / d * 1.2; p.y += dy / d * 1.2; }
+   }
+   for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+     const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+     if (d < 140) { ctx.strokeStyle = `rgba(${dark ? '94,234,212' : '79,70,229'},${(1 - d / 140) * .55})`; ctx.lineWidth = 1;
+       ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+   }
+   for (const p of pts) { ctx.fillStyle = dark ? 'rgba(94,234,212,.8)' : 'rgba(20,184,166,.75)'; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); }
+ })();
+})();
 </script>
 </body>
 </html>
