@@ -475,6 +475,60 @@ a:hover > .arr{animation:arrSlide .8s ease-in-out infinite}
 table thead{position:relative;background-size:200% 100%!important;animation:headShift 8s ease-in-out infinite alternate}
 @keyframes headShift{from{background-position:0 0}to{background-position:100% 0}}
 @media (prefers-reduced-motion:reduce){h1 .hl,.tile.t-hide{animation:none;opacity:1;transform:none}#binary,#sideDots{display:none}#reflection .mark{background-size:100% 100%}}
+/* ===== Motion pack 5 (animations only) ===== */
+/* course badge shield pulses */
+.hero-pill svg{animation:shieldPulse 2.4s ease-in-out infinite}
+@keyframes shieldPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+/* stats bounce on hover */
+#home .grid-cols-3 p.font-display{display:inline-block}
+#home .grid-cols-3 > div:hover p.font-display{animation:bounceNum .6s ease}
+@keyframes bounceNum{30%{transform:translateY(-8px) scale(1.12)}60%{transform:translateY(2px)}}
+/* section labels: the short rule draws in */
+p.uppercase.tracking-widest.text-accent.reveal::before{transition:width .8s cubic-bezier(.22,1,.36,1) .2s}
+p.uppercase.tracking-widest.text-accent.reveal:not(.in)::before{width:0!important}
+/* hero direction card: arrow keeps pointing down */
+#home .hero-card .flex.justify-center.text-accent{animation:arrowDown 1.6s ease-in-out infinite}
+@keyframes arrowDown{0%,100%{transform:translateY(-3px)}50%{transform:translateY(5px)}}
+/* career card details appear line by line */
+#career article.reveal :is(ul > li, p){transition:opacity .5s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+#career article.reveal:not(.in) :is(ul > li, p){opacity:0;transform:translateY(12px)}
+#career article.reveal :is(ul > li, p):nth-child(2){transition-delay:.1s}
+#career article.reveal :is(ul > li, p):nth-child(3){transition-delay:.2s}
+#career article.reveal :is(ul > li, p):nth-child(4){transition-delay:.3s}
+#career article.reveal :is(ul > li, p):nth-child(5){transition-delay:.4s}
+#career article.reveal :is(ul > li, p):nth-child(6){transition-delay:.5s}
+#career article.reveal :is(ul > li, p):nth-child(n+7){transition-delay:.6s}
+/* reflection paragraphs rise one by one */
+#reflection .reveal .space-y-6 > p{transition:opacity .6s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+#reflection .reveal:not(.in) .space-y-6 > p{opacity:0;transform:translateY(18px)}
+#reflection .reveal .space-y-6 > p:nth-child(2){transition-delay:.15s}
+#reflection .reveal .space-y-6 > p:nth-child(3){transition-delay:.3s}
+#reflection .reveal .space-y-6 > p:nth-child(4){transition-delay:.45s}
+#reflection .reveal .space-y-6 > p:nth-child(5){transition-delay:.6s}
+#reflection .reveal .space-y-6 > p:nth-child(n+6){transition-delay:.75s}
+/* big faint section numbers that drift as you scroll */
+.mb-12{position:relative}
+.bg-num{position:absolute;right:0;top:-40px;font-family:'PT Sans',sans-serif;font-weight:700;font-size:9rem;line-height:1;pointer-events:none;user-select:none;z-index:-1;
+  background:linear-gradient(135deg,rgba(20,212,192,.16),rgba(139,92,246,.12));-webkit-background-clip:text;background-clip:text;color:transparent;will-change:transform}
+section{isolation:isolate}
+@media(max-width:640px){.bg-num{font-size:5.5rem;top:-20px}}
+/* selected-career icon sends out a ring */
+article.chosen .ico-solid{position:relative}
+article.chosen .ico-solid::after{content:'';position:absolute;inset:0;border-radius:inherit;border:2px solid rgba(94,234,212,.7);animation:ringOut 2.4s ease-out infinite}
+@keyframes ringOut{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+/* evidence card titles: underline grows on hover */
+.ev-card h3{display:inline-block;background:linear-gradient(90deg,var(--t1),var(--t2)) 0 100%/0% 2px no-repeat;transition:background-size .45s cubic-bezier(.22,1,.36,1)}
+.ev-card:hover h3{background-size:100% 2px}
+/* About info items: labels slide in */
+#about .grid.sm\:grid-cols-2 > div{transition:opacity .5s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+#about .grid.sm\:grid-cols-2.hide-items > div{opacity:0;transform:translateX(-16px)}
+.info-plain > div{transition:opacity .6s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+.info-plain.hide-items > div{opacity:0;transform:translateY(24px)}
+/* hero card heading badges shimmer */
+#home .hero-card > p.text-accent{background:linear-gradient(90deg,var(--t3),var(--t1),var(--t2),var(--t3)) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:labelFlow 5s linear infinite}
+@keyframes labelFlow{to{background-position:300% 0}}
+/* footer copyright fades up */
+@media (prefers-reduced-motion:reduce){.bg-num{transform:none!important}#about .grid.sm\:grid-cols-2.hide-items > div,.info-plain.hide-items > div{opacity:1;transform:none}}
 </style>
 </head>
 
@@ -1235,6 +1289,24 @@ function closeImageModal() {
    setInterval(() => { if (!on) return; ctx.fillStyle = 'rgba(15,23,42,.25)'; ctx.fillRect(0, 0, W, H); ctx.font = '13px monospace';
      drops.forEach((y, i) => { ctx.fillStyle = i % 3 ? '#5EEAD4' : '#A78BFA'; ctx.fillText(Math.random() > .5 ? '1' : '0', i * 16, y * 16);
        drops[i] = y * 16 > H && Math.random() > .95 ? 0 : y + 1; }); }, 70); }
+})();
+
+// ===== Motion pack 5 (animations only) =====
+(function(){
+ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ // big faint numbers behind section titles, drifting on scroll
+ const heads = [...document.querySelectorAll('section .mb-12')];
+ const nums = heads.map((h, i) => { const s = document.createElement('span'); s.className = 'bg-num'; s.setAttribute('aria-hidden', 'true'); s.textContent = String(i + 1).padStart(2, '0'); h.prepend(s); return s; });
+ if (!reduce) { const drift = () => nums.forEach(s => { const r = s.parentElement.getBoundingClientRect(); s.style.transform = `translateY(${(r.top - innerHeight / 2) * -0.12}px)`; });
+   window.addEventListener('scroll', () => requestAnimationFrame(drift), { passive: true }); drift(); }
+
+ // About details and the three info columns appear one after another
+ const staggerIn = (box, step) => { if (!box || reduce) return; box.classList.add('hide-items');
+   [...box.children].forEach((c, i) => c.style.transitionDelay = (i * step) + 'ms');
+   new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); box.classList.remove('hide-items');
+     setTimeout(() => [...box.children].forEach(c => c.style.transitionDelay = ''), 1500); }, { threshold: .3 }).observe(box); };
+ staggerIn(document.querySelector('#about .grid.sm\\:grid-cols-2'), 90);
+ staggerIn(document.querySelector('.info-plain'), 150);
 })();
 </script>
 </body>
