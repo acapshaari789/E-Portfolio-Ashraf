@@ -100,7 +100,7 @@ img{max-width:100%}
 /* ---------- top bar ---------- */
 #energy{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:0 50%;will-change:transform;z-index:60;background:linear-gradient(90deg,var(--cursed),var(--blue));box-shadow:0 0 12px var(--cursed2)}
 header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-header.solid{background:rgba(var(--BG),.93);border-color:var(--line)}
+header.solid{background:rgba(var(--BG),.82);backdrop-filter:blur(10px);border-color:var(--line)}
 nav{display:flex;align-items:center;justify-content:space-between;height:68px}
 .logo{font-family:var(--display);font-size:26px;letter-spacing:.04em;color:#fff;text-decoration:none}
 .logo span{color:var(--cursed2);text-shadow:0 0 14px var(--cursed)}
@@ -162,8 +162,10 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(2.8rem,7.2vw,5.6re
 h1 .w{display:inline-block;opacity:0;transform:translateY(60%) skewY(8deg);filter:blur(6px)}
 h1 .w.in{animation:wordIn .7s cubic-bezier(.22,1,.36,1) forwards}
 h1 .glow{color:#fff;background:linear-gradient(90deg,var(--cursed2),var(--blue),var(--cursed2));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(var(--P),.55))}
+h1 .w.done{opacity:1;transform:none;filter:none;animation:none}
 h1 .w.glow{animation:none}
 h1 .w.glow.in{animation:wordIn .7s cubic-bezier(.22,1,.36,1) forwards,flow 4s steps(80) infinite}
+h1 .w.glow.done{animation:flow 4s steps(80) infinite}
 @keyframes wordIn{to{opacity:1;transform:none;filter:blur(0)}}
 @keyframes flow{to{background-position:-200% 0}}
 .typed{font-family:ui-monospace,Consolas,monospace;color:var(--blue);font-size:15px;min-height:24px}
@@ -203,7 +205,7 @@ h1 .w.glow.in{animation:wordIn .7s cubic-bezier(.22,1,.36,1) forwards,flow 4s st
 .photo .frame{position:absolute;inset:0;clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% 100%,30px 100%,0 calc(100% - 30px));overflow:hidden;background:var(--well)}
 .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 68%;cursor:zoom-in;transition:transform .6s}
 .photo:hover img{transform:scale(1.05)}
-.photo .ring{position:absolute;inset:-10px;clip-path:polygon(0 0,calc(100% - 36px) 0,100% 36px,100% 100%,36px 100%,0 calc(100% - 36px));z-index:-1;filter:blur(1px);overflow:hidden}
+.photo .ring{position:absolute;inset:-10px;clip-path:polygon(0 0,calc(100% - 36px) 0,100% 36px,100% 100%,36px 100%,0 calc(100% - 36px));z-index:-1;overflow:hidden}
 .photo .ring::before{content:'';position:absolute;left:50%;top:50%;width:170%;aspect-ratio:1;background:conic-gradient(from 0deg,var(--cursed),var(--blue),var(--red),var(--cursed));animation:spinC 5s linear infinite;will-change:transform}
 @keyframes spinC{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
 @property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
@@ -383,6 +385,7 @@ footer p{margin:4px 0}
 #powerup .orb{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:radial-gradient(#fff 0,rgb(var(--P2)) 25%,var(--cursed2) 50%,transparent 72%);box-shadow:0 0 40px 12px var(--cursed),0 0 110px 40px rgba(var(--B),.35);transform:scale(0)}
 #powerup.on .orb{animation:orbGrow 1.2s cubic-bezier(.55,0,.85,.35) forwards}
 #powerup.burst .orb{animation:orbPop .5s ease-out forwards}
+#powerup.quick.on:not(.burst) .orb,#powerup.quick.on:not(.burst) .kanji{animation-duration:.77s}
 @keyframes orbGrow{0%{transform:scale(0)}70%{transform:scale(2.6)}85%{transform:scale(2.2)}100%{transform:scale(3.4)}}
 @keyframes orbPop{from{transform:scale(3.4);opacity:1}to{transform:scale(14);opacity:0}}
 #powerup .kanji{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.6);font-family:var(--kanji);font-size:min(46vw,300px);color:transparent;-webkit-text-stroke:2px rgba(var(--P2),.55);opacity:0;filter:drop-shadow(0 0 20px var(--cursed))}
@@ -406,11 +409,12 @@ footer p{margin:4px 0}
 
 /* flame aura behind the hero title */
 .h1wrap{position:relative;isolation:isolate}
-.aura-clone{position:absolute;inset:0;margin:0!important;z-index:-1;pointer-events:none;filter:url(#flame);opacity:0;transition:opacity 1.2s;will-change:transform,opacity}
+.aura-clone{position:absolute;inset:0;margin:0!important;z-index:-1;pointer-events:none;filter:url(#flame)}
+.aura-layer{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.2s;will-change:transform,opacity}
 .aura-clone.b{filter:url(#flame2)}
 /* two still flame layers drawn once, then only moved and cross-faded: same flicker, almost no work per frame */
-.aura-clone.on{opacity:.9;animation:auraFlicker 2.4s ease-in-out infinite}
-.aura-clone.b.on{animation:auraFlicker 2.4s ease-in-out infinite,flameSwap 2.6s ease-in-out infinite}
+.aura-layer.on{opacity:.9;animation:auraFlicker 2.4s ease-in-out infinite}
+.aura-layer.b.on{animation:auraFlicker 2.4s ease-in-out infinite,flameSwap 2.6s ease-in-out infinite}
 @keyframes flameSwap{0%,100%{opacity:0}50%{opacity:.9}}
 .aura-clone .w{opacity:1!important;transform:none!important;filter:none!important;animation:none!important;background:none!important;color:var(--cursed2)!important;-webkit-text-fill-color:var(--cursed2);text-shadow:0 0 18px var(--cursed),0 -6px 26px var(--cursed)}
 .aura-clone .w.glow{color:var(--blue)!important;-webkit-text-fill-color:var(--blue);text-shadow:0 0 18px var(--blue),0 -6px 26px var(--cursed)}
@@ -479,7 +483,7 @@ footer p{margin:4px 0}
   .seal{opacity:.92}
   #loader{display:none}
 }
-</style>
+.ev .shot::before,.ev .shot::after{will-change:transform,opacity}</style>
 </head>
 <body>
 
@@ -903,6 +907,7 @@ const glowWords = h1.querySelector('.glow-word').textContent.split(' ');
 const plain = h1.firstChild.textContent.trim().split(' ');
 h1.innerHTML = plain.map(w => `<span class="w">${w}</span>`).join(' ') + ' ' + glowWords.map(w => `<span class="w glow">${w}</span>`).join(' ');
 const words = [...h1.querySelectorAll('.w')];
+words.forEach(w => w.addEventListener('animationend', e => { if (e.animationName === 'wordIn') w.classList.add('done'); }));
 
 // ---------- loader ----------
 const loader = document.getElementById('loader');
@@ -914,19 +919,27 @@ const startPage = () => {
   setTimeout(typeLoop, 900);
   setTimeout(countUp, 800);
   setTimeout(addAura, 1500);
+  setTimeout(prepareImages, 2600);
 };
+// open the pictures one by one while the browser is free, so none of them is unpacked in the middle of a scroll
+const idle = window.requestIdleCallback || (f => setTimeout(f, 60));
+function prepareImages() {
+  const list = [...document.querySelectorAll('img[loading="lazy"]')];
+  const next = () => { const i = list.shift(); if (!i) return; i.loading = 'eager'; i.decode().catch(() => {}).then(() => idle(next)); };
+  idle(next);
+}
 const finishLoader = () => {
   if (reduce) { loader.classList.add('gone'); startPage(); return; }
   if (opened) return; opened = true;
   loader.classList.add('out');
-  // the full power-up plays on the first visit; a refresh goes straight back to the content
-  if (isRefresh) setTimeout(startPage, 200); else setTimeout(() => powerUp(startPage), 300);
+  // the power-up starts together with the opening slash; after a refresh it plays in full but faster
+  powerUp(startPage);
   setTimeout(() => loader.classList.add('gone'), 1000);
 };
 // do not wait for images and fonts: they keep loading behind the scene
 let opened = false;
 const nav = performance.getEntriesByType('navigation')[0], isRefresh = !!nav && nav.type === 'reload';
-setTimeout(finishLoader, isRefresh ? 0 : Math.max(0, 1000 - performance.now()));
+setTimeout(finishLoader, isRefresh ? 150 : Math.max(0, 700 - performance.now()));
 
 // ---------- typewriter ----------
 const typedEl = document.getElementById('typed');
@@ -1068,6 +1081,7 @@ function powerUp(done) {
   const cx = W / 2, cy = H / 2, R = Math.hypot(W, H) / 2;
   const ps = Array.from({ length: 160 }, () => { const a = Math.random() * 6.283, d = R * (.6 + Math.random() * .6);
     return { a, d, v: 2 + Math.random() * 4, c: [`rgb(${tv('--P2')})`, `rgb(${tv('--B')})`, `rgb(${tv('--P')})`, '#ffffff'][Math.random() * 4 | 0] }; });
+  pu.classList.toggle('quick', isRefresh);
   pu.classList.add('on');
   let run = true;
   const loop = () => {
@@ -1086,7 +1100,7 @@ function powerUp(done) {
     run = false; g.clearRect(0, 0, W, H);
     pu.classList.add('burst'); shakeScreen(); done();
     setTimeout(() => { pu.classList.remove('on', 'burst'); pu.style.display = 'none'; }, 1100);
-  }, 1250);
+  }, isRefresh ? 800 : 1250);
 }
 function shakeScreen() {
   ['main', 'header'].forEach(s => { const el = document.querySelector(s); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); });
@@ -1099,9 +1113,11 @@ function addAura() {
   h1.parentNode.insertBefore(wrap, h1); wrap.appendChild(h1);
   const clone = h1.cloneNode(true); clone.removeAttribute('id'); clone.className = 'aura-clone'; clone.setAttribute('aria-hidden', 'true');
   const clone2 = clone.cloneNode(true); clone2.classList.add('b');
+  const layer = (c, k) => { const d = document.createElement('div'); d.className = 'aura-layer' + k; d.appendChild(c); return d; };
+  const layer1 = layer(clone, ''), layer2 = layer(clone2, ' b');
   // the second flame layer is added a moment later so the two are not drawn in the same frame
-  wrap.appendChild(clone); requestAnimationFrame(() => clone.classList.add('on'));
-  setTimeout(() => { wrap.appendChild(clone2); requestAnimationFrame(() => clone2.classList.add('on')); }, 700);
+  wrap.appendChild(layer1); requestAnimationFrame(() => layer1.classList.add('on'));
+  setTimeout(() => { wrap.appendChild(layer2); requestAnimationFrame(() => layer2.classList.add('on')); }, 700);
 }
 
 // lightning bolts that crackle across the hero
