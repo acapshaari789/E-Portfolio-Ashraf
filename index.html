@@ -187,7 +187,9 @@ h1 .w.glow.in{animation:wordIn .7s cubic-bezier(.22,1,.36,1) forwards,flow 4s li
 .photo .frame{position:absolute;inset:0;clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% 100%,30px 100%,0 calc(100% - 30px));overflow:hidden;background:var(--well)}
 .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 68%;cursor:zoom-in;transition:transform .6s}
 .photo:hover img{transform:scale(1.05)}
-.photo .ring{position:absolute;inset:-10px;clip-path:polygon(0 0,calc(100% - 36px) 0,100% 36px,100% 100%,36px 100%,0 calc(100% - 36px));background:conic-gradient(from var(--a,0deg),var(--cursed),var(--blue),var(--red),var(--cursed));animation:ringSpin 5s linear infinite;z-index:-1;filter:blur(1px)}
+.photo .ring{position:absolute;inset:-10px;clip-path:polygon(0 0,calc(100% - 36px) 0,100% 36px,100% 100%,36px 100%,0 calc(100% - 36px));z-index:-1;filter:blur(1px);overflow:hidden}
+.photo .ring::before{content:'';position:absolute;left:50%;top:50%;width:170%;aspect-ratio:1;background:conic-gradient(from 0deg,var(--cursed),var(--blue),var(--red),var(--cursed));animation:spinC 5s linear infinite;will-change:transform}
+@keyframes spinC{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
 @property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
 @keyframes ringSpin{to{--a:360deg}}
 .photo .stamp{position:absolute;right:-16px;bottom:24px;width:64px;height:64px;border:3px solid var(--red);color:var(--red);font-family:var(--kanji);font-size:34px;display:grid;place-items:center;transform:rotate(10deg);background:rgba(var(--BG),.75)}
@@ -225,7 +227,8 @@ h1 .w.glow.in{animation:wordIn .7s cubic-bezier(.22,1,.36,1) forwards,flow 4s li
 .career b{color:#fff}
 .career .rel{border-left:3px solid var(--blue);padding-left:12px;font-size:13.5px;margin-bottom:0}
 .career.chosen{border-color:var(--cursed2);box-shadow:0 0 60px -18px var(--cursed)}
-.career.chosen::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(var(--P2),.18) 50%,transparent 60%) -100% 0/200% 100%;animation:sheen 4s ease-in-out infinite}
+.career.chosen::after{content:'';position:absolute;left:0;top:0;bottom:0;width:200%;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(var(--P2),.18) 50%,transparent 60%);animation:sheenT 4s ease-in-out infinite;will-change:transform}
+@keyframes sheenT{from{transform:translateX(50%)}to{transform:translateX(-50%)}}
 .career.chosen .num{color:var(--red)}
 @keyframes sheen{to{background-position:100% 0}}
 .why{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
@@ -337,8 +340,8 @@ tbody tr:hover{background:rgba(var(--P),.08)}
 
 /* ---------- footer ---------- */
 footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:var(--muted);font-size:13.5px;position:relative;overflow:hidden}
-footer::before{content:'';position:absolute;top:-1px;left:0;height:1px;width:30%;background:linear-gradient(90deg,transparent,var(--cursed2),transparent);animation:run 4s linear infinite}
-@keyframes run{from{left:-30%}to{left:100%}}
+footer::before{content:'';position:absolute;top:-1px;left:0;height:1px;width:30%;background:linear-gradient(90deg,transparent,var(--cursed2),transparent);animation:run 4s linear infinite;will-change:transform}
+@keyframes run{from{transform:translateX(-100%)}to{transform:translateX(333.333%)}}
 footer p{margin:4px 0}
 
 /* ---------- back to top, modal, click burst ---------- */
@@ -422,13 +425,13 @@ footer p{margin:4px 0}
 .sec-head.in .seal::after{animation:sealRing .7s ease-out 1s}
 @keyframes sealRing{0%{opacity:1;transform:scale(.5)}100%{opacity:0;transform:scale(3.2)}}
 /* aura glow pulses around the chosen career card */
-.career.chosen{animation:chosenAura 2.6s ease-in-out infinite}
 @keyframes chosenAura{50%{box-shadow:0 0 90px -10px var(--cursed),0 0 30px -12px var(--blue)}}
 
 /* ===================== THEME SWITCHER ===================== */
 #themer{position:fixed;left:22px;bottom:22px;z-index:45}
 #themeBtn{width:48px;height:48px;border:0;cursor:pointer;display:grid;place-items:center;font-family:var(--kanji);font-size:22px;color:#fff;
-  background:conic-gradient(from var(--a,0deg),var(--cursed),var(--blue),var(--red),var(--cursed));clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);animation:ringSpin 6s linear infinite;position:relative}
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);position:relative;isolation:isolate;overflow:hidden;background:none}
+#themeBtn::after{content:'';position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;z-index:-1;background:conic-gradient(from 0deg,var(--cursed),var(--blue),var(--red),var(--cursed));animation:spinC 6s linear infinite;will-change:transform}
 #themeBtn span{position:relative;z-index:1;text-shadow:0 0 8px #000}
 #themeBtn::before{content:'';position:absolute;inset:3px;background:var(--ink);clip-path:inherit}
 .tpanel{position:absolute;left:0;bottom:60px;width:230px;padding:14px;background:rgba(var(--BG),.94);border:1px solid var(--line);backdrop-filter:blur(10px);
@@ -765,7 +768,7 @@ footer p{margin:4px 0}
       <article class="panel ev rv">
         <div class="shots two">
           <div class="shot"><img src="images/thumb-ghalal-home.webp" data-full="images/ghalal-home.webp" style="object-position:0% 50%" alt="G-Halal Touch home page hero with consumer checklist" loading="lazy"></div>
-          <div class="shot"><img src="images/thumb-ghalal-dashboard.webp" data-full="images/ghalal-dashboard.png" alt="G-Halal Touch home page with featured learning resources" loading="lazy"></div>
+          <div class="shot"><img src="images/thumb-ghalal-dashboard.webp" data-full="images/ghalal-dashboard.webp" alt="G-Halal Touch home page with featured learning resources" loading="lazy"></div>
         </div>
         <h3>G-Halal Touch: Laravel 12 web system</h3>
         <p>A halal-awareness platform built with Laravel 12, PHP and MySQL, shown here through its home page and featured learning resources. It is secured with permission-based middleware, rate-limited password resets, activity logging and CSRF protection.</p>
@@ -775,7 +778,7 @@ footer p{margin:4px 0}
         <div class="shots three">
           <div class="shot"><img src="images/thumb-security-nutritrack.webp" data-full="images/security-nutritrack.webp" style="object-position:50% 30%" alt="NutriTrack mobile app poster" loading="lazy"></div>
           <div class="shot"><img src="images/thumb-security-sportverse.webp" data-full="images/security-sportverse.webp" alt="SportVerse web application shop page" loading="lazy"></div>
-          <div class="shot"><img src="images/thumb-security-app.webp" data-full="images/security-app.png" alt="Sports court booking mobile app: login, booking, schedule, confirmation with QR code and admin dashboard" loading="lazy"></div>
+          <div class="shot"><img src="images/thumb-security-app.webp" data-full="images/security-app.webp" alt="Sports court booking mobile app: login, booking, schedule, confirmation with QR code and admin dashboard" loading="lazy"></div>
         </div>
         <h3>Web and mobile application projects</h3>
         <ul>
@@ -791,7 +794,7 @@ footer p{margin:4px 0}
         <div class="shots three">
           <div class="shot"><img src="images/thumb-academic-1.webp" data-full="images/academic-1.webp" style="object-position:50% 55%" alt="Badminton rackets and shuttlecocks on court" loading="lazy"></div>
           <div class="shot"><img src="images/thumb-academic-3.webp" data-full="images/academic-3.webp" style="object-position:50% 85%" alt="Group photo with friends" loading="lazy"></div>
-          <div class="shot"><img src="images/thumb-academic-2.webp" data-full="images/academic-2.png" style="object-position:50% 25%" alt="Dean's Award certificate, Semester II Session 2024/2025, UniSZA" loading="lazy"></div>
+          <div class="shot"><img src="images/thumb-academic-2.webp" data-full="images/academic-2.webp" style="object-position:50% 25%" alt="Dean's Award certificate, Semester II Session 2024/2025, UniSZA" loading="lazy"></div>
         </div>
         <h3>Academic achievement and student life</h3>
         <p>Recipient of the Dean's Award (Anugerah Dekan) for Semester II, Session 2024/2025. Outside class, I take part in badminton tournaments and value time with friends, keeping a balanced student life.</p>
@@ -799,8 +802,8 @@ footer p{margin:4px 0}
       </article>
       <article class="panel ev rv">
         <div class="shots two">
-          <div class="shot"><img src="images/thumb-job-1.webp" data-full="images/job-1.png" style="object-position:0% 0%" alt="Indeed job advert: PHP Laravel Developer at Radii Global Sdn Bhd" loading="lazy"></div>
-          <div class="shot"><img src="images/thumb-job-2.webp" data-full="images/job-2.png" style="object-position:50% 0%" alt="Radii Global Sdn Bhd company website" loading="lazy"></div>
+          <div class="shot"><img src="images/thumb-job-1.webp" data-full="images/job-1.webp" style="object-position:0% 0%" alt="Indeed job advert: PHP Laravel Developer at Radii Global Sdn Bhd" loading="lazy"></div>
+          <div class="shot"><img src="images/thumb-job-2.webp" data-full="images/job-2.webp" style="object-position:50% 0%" alt="Radii Global Sdn Bhd company website" loading="lazy"></div>
         </div>
         <h3>Industry and job-market evidence</h3>
         <p>An Indeed advert for a PHP Laravel Developer at Radii Global Sdn Bhd, an AI and cybersecurity solutions company. My PHP, Laravel and MySQL skills match its requirements; JavaScript and industry experience are gaps to close. Source: <a href="https://radiiglobal.my/" target="_blank" rel="noopener">Radii Global Sdn Bhd</a>.</p>
@@ -957,10 +960,10 @@ let ticking = false;
 const onScroll = () => {
   ticking = false;
   const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+  let cur = 0; sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .4) cur = i; });
   header.classList.toggle('solid', y > 30);
   energy.style.width = (max > 0 ? y / max * 100 : 0) + '%';
   toTop.classList.toggle('show', y > 600);
-  let cur = 0; sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .4) cur = i; });
   navLinks.forEach((a, i) => a.classList.toggle('on', i === cur));
 };
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
