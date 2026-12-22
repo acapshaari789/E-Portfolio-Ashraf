@@ -9,14 +9,30 @@
 (function(){
   if('scrollRestoration' in history) history.scrollRestoration='manual';
   if(location.hash) history.replaceState(null,'',location.pathname+location.search);
-  var KEY='animeScrollY', saved=+(sessionStorage.getItem(KEY)||0), userMoved=false, t;
-  var go=function(){ if(!userMoved) window.scrollTo({top:saved,behavior:'instant'}); };
-  var save=function(){ try{ sessionStorage.setItem(KEY, Math.round(window.scrollY)); }catch(e){} };
+  var KEY='animePlace', saved=null, done=false, t;
+  try{ saved=JSON.parse(sessionStorage.getItem(KEY)); }catch(e){}
+  // the place is kept as "section + distance into it", so it survives small height changes above it
+  var save=function(){
+    if(!done) return; // never overwrite the saved place while the page is still loading
+    var s=null; document.querySelectorAll('section[id]').forEach(function(e){ if(e.getBoundingClientRect().top<=80) s=e; });
+    var p={y:Math.round(scrollY)}; if(s){ p.id=s.id; p.off=Math.round(-s.getBoundingClientRect().top); }
+    try{ sessionStorage.setItem(KEY,JSON.stringify(p)); }catch(e){}
+  };
+  var go=function(){
+    if(done||!saved) return;
+    var s=saved.id&&document.getElementById(saved.id);
+    window.scrollTo({top:s&&saved.y>0?s.getBoundingClientRect().top+scrollY+saved.off:saved.y,behavior:'instant'});
+  };
+  var stop=function(){ done=true; };
   addEventListener('scroll',function(){ clearTimeout(t); t=setTimeout(save,150); },{passive:true});
   addEventListener('pagehide',save);
-  ['wheel','touchstart','keydown'].forEach(function(e){ addEventListener(e,function(){ userMoved=true; },{once:true,passive:true}); });
-  if(saved){ addEventListener('DOMContentLoaded',go); addEventListener('load',function(){ go(); if(document.fonts) document.fonts.ready.then(go); setTimeout(go,400); }); }
+  // only a real attempt to move cancels the return; F5, Ctrl or Shift still held down from the refresh do not
+  ['wheel','touchmove','pointerdown'].forEach(function(e){ addEventListener(e,stop,{once:true,passive:true}); });
+  addEventListener('keydown',function(e){ if(/^(Arrow|Page|Home|End|Tab| )/.test(e.key)) stop(); });
+  addEventListener('DOMContentLoaded',go);
+  addEventListener('load',function(){ go(); if(document.fonts) document.fonts.ready.then(go); setTimeout(function(){ go(); stop(); save(); },600); });
 })();</script>
+
 
 <script>try{var t=localStorage.getItem('animeTheme');if(t&&t!=='violet')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
